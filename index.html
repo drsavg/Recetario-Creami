@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Recetario Ninja Creami Deluxe</title>
-<meta name="claude:search" content="Recetario digital con 18 helados para la Ninja Creami Deluxe, con todas las cantidades en gramos. Se elige un sabor por categoría, se cambian ingredientes que faltan y se compara calorías, proteína y azúcares por porción o por vaso entero. Ilustrado con bolas de helado dibujadas, bandas de color por sabor y diagramas nutricionales. Libro de cocina, recetas de helado proteico, sorbetes, yogur helado y helados con queso crema o mascarpone.">
+<meta name="claude:search" content="Recetario digital con 18 helados para la Ninja Creami Deluxe, con todas las cantidades en gramos. Se elige un sabor por categoría, se cambian ingredientes que faltan, se guardan favoritos, notas y ediciones, y se compara calorías, proteína y azúcares por porción o por vaso entero. Ilustrado con bolas de helado dibujadas, bandas de color por sabor y diagramas nutricionales. Libro de cocina, recetas de helado proteico, sorbetes, yogur helado y helados con queso crema o mascarpone.">
 <meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Helados">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,7 +11,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#241019);--ink:light-dark(#3b1220,#ffeaf0);--soft:light-dark(#76505c,#d3aab7);--line:light-dark(#f0d5dc,#4b2636);--tile:light-dark(#fff0f3,#351a26);--hot:light-dark(#c8154a,#ff7d9f);--p:light-dark(#d81e4a,#ff5c84);--c:light-dark(#f0a010,#ffc04a);--g:light-dark(#178f8a,#4fcbc4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:12px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:12px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,5vw,46px)}h3{font-size:21px}p{margin:0}a{color:inherit}
@@ -26,13 +27,14 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .hero{background:#ff9fb6;color:#3b1220}.hero .in{display:grid;gap:22px}.hero h1{font-size:clamp(38px,6.6vw,72px)}.hero p{font-size:18px;max-width:56ch;margin-top:12px}
 #vit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
 #vit section{grid-column:span 2;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}#vit .w{grid-column:1/-1}
+#vit .hb{position:absolute;z-index:2;top:6px;right:8px;width:26px;height:26px;margin:0;max-width:none;fill:#c8154a;stroke:#fff;stroke-width:2}#vit a:hover .hb{transform:none}#vit .fa>div{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:820px){#vit .fa>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #vit h2{font-size:26px;padding:18px 20px 0}
 #vit section>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 10px 0}#vit .w>div{grid-template-columns:repeat(6,minmax(0,1fr))}
 #vit a{display:flex;flex-direction:column;text-decoration:none;text-align:center;font-weight:600;line-height:1.2;position:relative}
 #vit svg{width:100%;max-width:190px;margin:0 auto;position:relative;z-index:1;transition:transform .18s}#vit a:hover svg,#vit a:focus-visible svg{transform:translateY(-6px)}
-#vit a::before{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:62px;background:#fff}
+#vit .va{position:relative}#vit a::before,#vit .va::before{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:62px;background:#fff}
 #vit span{position:relative;z-index:1;height:62px;padding:12px 4px 0;font-size:15px}
-@media(max-width:820px){#vit section{grid-column:1/-1}#vit .w>div{grid-template-columns:repeat(3,minmax(0,1fr))}#vit section:not(.w) svg{max-width:150px}}
+@media(max-width:820px){#vit section{grid-column:1/-1}#vit .w>div{grid-template-columns:repeat(3,minmax(0,1fr))}#vit section:not(.w) svg{max-width:150px}#vit .va.x{display:none}}
 @media(max-width:420px){#vit span{font-size:14px;padding-inline:2px}#vit section>div{padding-inline:4px}}
 </style>
 <header class="band hero" id="sabores"><div class="in"><div><h1>18 helados para la Creami Deluxe</h1><p>Todo en gramos, calculado para el vaso grande. Toca un helado para ir a su receta.</p></div><nav id="vit" aria-label="Recetas por categoría"></nav></div></header>
@@ -65,37 +67,47 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:8px max(5vw,16px)}.bar .in{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
-.bar button{border-color:transparent;white-space:nowrap}.bar button[aria-pressed=true]{background:#ff9fb6;color:#3b1220;border-color:#ff9fb6}.bar b{font-size:15px}.bar a{margin-left:auto;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
-@media(max-width:560px){.bar b{display:none}.bar .in{flex-wrap:nowrap}.bar .btns{flex-wrap:nowrap;gap:2px}.bar button{padding:0 9px}}
+.bar a{font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none}.bar .in{justify-content:space-between;flex-wrap:nowrap}.bar svg{width:20px}[hidden]{display:none!important}
 .rec{scroll-margin-top:60px}
 .top{color:#3b1220}.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 40px}
 .top.band{padding-block:0}.top h2{font-size:clamp(36px,6vw,62px)}.txt{padding-block:30px;display:grid;gap:14px}.txt p{max-width:44ch;font-size:18px}
 .top.dk{color:#fff}.big{display:flex;flex-wrap:wrap;gap:8px 30px}.big div{font-weight:600}.big strong{display:block;font:400 40px/1 Caprasimo,Georgia,serif}
 .art{align-self:end;width:100%;max-width:460px;margin:20px auto 0}
-.body.band{padding-block:34px clamp(48px,6vw,80px)}.body .in{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:34px 40px}
+.body.band{padding-block:34px clamp(48px,6vw,80px)}.body .in{display:grid;grid-template-columns:1.15fr 1fr 1.25fr;gap:34px 40px}
 .ing{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}
 .ing label{display:flex;gap:10px;align-items:center;min-height:40px;border-top:1px solid var(--line);cursor:pointer}.ing label:first-child{border:0}
 .ing input{appearance:none;width:20px;height:20px;border-radius:50%;margin:0;flex:none;background:var(--k);border:2px solid light-dark(#3b122044,#ffffff55);cursor:pointer}
 .ing input:checked{box-shadow:inset 0 0 0 5px var(--bg)}.ing input:checked~*{opacity:.5;text-decoration:line-through}
 .ing b{margin-left:auto;white-space:nowrap;flex:none}.fl{display:flex;align-items:flex-start}.fl>div{flex:1}.fi{border-top:1px solid var(--line)}.fi:first-child{border:0}.fl label{border:0!important;min-height:44px}.sw{width:40px;min-height:44px;padding:0;margin-left:6px;border:0;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--hot)}.sw[aria-expanded=true]{background:var(--tile)}
 .ch{background:var(--tile);border-radius:12px;padding-left:8px;margin-block:2px}.nt{font-size:14px;color:var(--soft);padding:0 8px 10px 0;line-height:1.35}
-.op{display:grid;gap:6px;padding:4px 0 12px}.op button{text-align:left;border-radius:12px;padding:10px 12px;border:1.5px solid var(--line);line-height:1.3;font-weight:400}.op b{display:block;margin:0;white-space:normal;font-weight:800}.op button[aria-pressed=true]{border-color:var(--ink)}.rs{margin-top:12px}.ing .mx{font-weight:800;padding:12px 0 4px}
+.op{display:grid;gap:6px;padding:4px 0 12px}.op button{text-align:left;border-radius:12px;padding:10px 12px;border:1.5px solid var(--line);line-height:1.3;font-weight:400}.op b{display:block;margin:0;white-space:normal;font-weight:800}.op button[aria-pressed=true]{border-color:var(--ink)}.rs{margin-top:12px}
+.fv{display:inline-flex;align-items:center;gap:10px;justify-self:start;background:#fff;color:#3b1220;border-color:#fff;min-height:48px;border-radius:24px}.fv svg{width:24px;fill:none;stroke:#c8154a;stroke-width:2.2}.fv[aria-pressed=true]{background:#fff;color:#3b1220;border-color:#fff}.fv[aria-pressed=true] svg{fill:#c8154a}
+.hd{margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.hd button{min-height:40px;font-size:14px;border-width:1.5px}
+textarea,input[type=number],input[type=text],select{font:16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid light-dark(#b98a98,#8a5a6b);border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{resize:vertical;display:block}.nota{margin-top:22px}.nota label,.lb{font-weight:800;display:block;margin-bottom:6px}.st{font-size:14px;color:var(--soft);min-height:22px;margin-top:4px}
+.er{display:grid;grid-template-columns:minmax(0,1fr) 88px 18px 44px;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}.er button{padding:0;border:0;color:var(--hot);font-size:22px}
+.ad{background:var(--tile);border-radius:14px;padding:14px;margin-top:14px;display:grid;gap:8px}.ad div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px}.eb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.eb .ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.av{background:#ffd84d;color:#3b1220;border-radius:12px;padding:10px 14px;font-weight:600;margin-top:12px}
+.nu{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.nu th{font-weight:600;text-align:right;padding:6px 0 6px 8px;vertical-align:bottom}.nu td{text-align:right;padding:8px 0 8px 8px;border-top:1px solid var(--line);white-space:nowrap}.nu tr>:first-child{text-align:left;padding-left:0;white-space:normal}.nu td:nth-child(2){font-weight:800}.nu i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}.nu small{display:block;font-size:13px;color:var(--soft);padding-left:20px}.ing .mx{font-weight:800;padding:12px 0 4px}
 .body ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}.body ol li{counter-increment:s;padding-left:38px;position:relative}
-.body ol li:not(.al)::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 14px/26px Figtree,sans-serif;text-align:center}
+.body li.no{padding-left:0;counter-increment:none;color:var(--soft)}.body ol li:not(.al):not(.no)::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 14px/26px Figtree,sans-serif;text-align:center}
 .body li.al{counter-increment:none;background:#ffd84d;color:#3b1220;border-radius:12px;padding:10px 14px;font-weight:600}
-.don{width:190px;margin:10px auto 14px}.don text{fill:var(--ink)}
+.don{width:180px;margin:10px auto 14px}.don text{fill:var(--ink)}
 .mac{display:grid;gap:10px}.mac div{display:grid;gap:2px 10px;grid-template-columns:1fr auto}.mac i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--tile);overflow:hidden}.mac u{display:block;height:100%;border-radius:6px}
 .mac b{font-weight:800}.sub{color:var(--soft);font-size:15px;margin-top:12px}.tip{margin-top:16px;background:var(--tile);border-radius:14px;padding:12px 16px}
 @media(max-width:1000px){.body .in{grid-template-columns:repeat(2,minmax(0,1fr))}.body .in>:nth-child(1){grid-column:1/-1}}
 @media(max-width:680px){.ing{grid-template-columns:52px minmax(0,1fr);gap:12px}.top .in,.body .in{grid-template-columns:minmax(0,1fr)}.txt{padding-bottom:0}.art{max-width:330px;margin-top:6px}}
 </style>
-<div class="bar"><div class="in"><b>Mostrar nutrición por</b><div class="btns" id="por" role="group" aria-label="Tamaño de la porción"></div><a href="#sabores">Ver sabores</a></div></div>
+<nav class="bar" aria-label="Atajos"><div class="in"><a href="#sabores">Ver todos los sabores</a><a href="#favoritos" id="af" hidden></a></div></nav>
 <main id="recs"></main>
 
+<style>.bk{background:#a9d8ff;color:#3b1220}.bk .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 44px;align-items:start}.bk p{margin-top:12px;max-width:58ch}.bk textarea{background:#fff;color:#3b1220;border-color:#3b1220;margin:6px 0 10px}.bk .ok{background:#3b1220;color:#fff;border-color:#3b1220}.bk .st{color:#3b1220}</style>
+<section class="band bk" id="respaldo"><div class="in"><div><h2>Pasa tus cambios a otro teléfono</h2><p>Tus favoritos, notas y ediciones se guardan solo en este teléfono. No se suben a internet y nadie más los ve.</p><p>Se pierden si borras el ícono de inicio o los datos del navegador, así que copia el código de vez en cuando.</p></div>
+<div><button class="ok" id="cp">Copiar mi código</button><label class="lb" for="pg" style="margin-top:20px">Pegar un código</label><textarea id="pg" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="CREAMI1…"></textarea><button id="im">Agregar a este teléfono</button><p class="st" id="cm" role="status">Si ambos editaron la misma receta, queda la versión del código.</p></div></div></section>
 <style>.foot{background:#3b1220;color:#ffeaf0}.foot .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 44px}.foot p,.foot li{font-size:15px}.foot h3{margin-bottom:8px}.foot ul{margin:0;padding-left:18px;display:grid;gap:6px}</style>
 <footer class="band foot"><div class="in">
 <div><h3>Sobre los números</h3><p>Son estimaciones con valores promedio por 100 g. Tu proteína en polvo, yogur o manjar pueden variar: compara con la etiqueta. Los carbohidratos son disponibles, es decir, sin fibra ni alulosa.</p></div>
-<div><h3>Al cambiar ingredientes</h3><ul><li>Los gramos, la nutrición y los alérgenos se recalculan solos, y el cambio queda guardado en tu teléfono.</li><li>El azúcar y la grasa mantienen blando el helado. Si bajas ambos, espera un resultado más duro y usa RE-SPIN.</li><li>La alulosa y el eritritol en cantidad pueden caer pesados. Un vaso proteico completo lleva de 30 a 35 g.</li></ul></div>
+<div><h3>Al cambiar ingredientes</h3><ul><li>Los gramos, la nutrición y los alérgenos se recalculan solos.</li><li>El azúcar y la grasa mantienen blando el helado. Si bajas ambos, espera un resultado más duro y usa RE-SPIN.</li><li>La alulosa y el eritritol en cantidad pueden caer pesados. Un vaso proteico completo lleva de 30 a 35 g.</li></ul></div>
 <div><h3>De dónde salen</h3><p>Son adaptaciones propias, aún sin probar en la máquina. Las proporciones y la técnica se basan en la <a href="https://cdn.shopify.com/s/files/1/0511/5900/7386/files/NC501ANZ_IG_30Recipe_MP_Mv3_LR.pdf">guía oficial de la Deluxe</a>, <a href="https://legionathletics.com/ninja-creami-protein-ice-cream-recipes/">Legion Athletics</a>, <a href="https://www.lambertslately.com/ninja-creami-protein-ice-cream">Lamberts Lately</a> y <a href="https://fussfreeflavours.com/ninja-creami-mango-frozen-yogurt-froyo/">Fuss Free Flavours</a>.</p></div>
 </div></footer>
 <script>{
@@ -173,12 +185,21 @@ const R=[
 {id:'pie-limon',n:'Pie de limón',k:'q',i:{le:300,lc:150,qc:120,li:85,rl:3,sa:1},m:{ma:30}},
 {id:'zanahoria',n:'Torta de zanahoria',k:'q',i:{le:290,zn:160,qc:130,az:80,va:5,cn:2,sa:1},m:{nu:30}},
 {id:'maracuya',n:'Cheesecake de maracuyá',k:'q',i:{ld:220,yg:200,ql:120,mr:70,wv:35,al:35,sa:1}}];
-let sw={},ck={},op='';
-try{sw=JSON.parse(localStorage.getItem('creami-cambios'))||{}}catch{}
+let ck={},op='',edt=null;
+const KEY='creami-datos',RID=new Set(R.map(r=>r.id)),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),okK=k=>typeof k=='string'&&(Object.hasOwn(F,k)||/^x:.{1,60}$/.test(k));
+// deja pasar solo datos con la forma esperada (también lo que se pega desde otro teléfono)
+function limpia(d){const o={fav:[],nota:{},ed:{},sw:{}};if(!d||typeof d!='object')return o;
+if(Array.isArray(d.fav))o.fav=[...new Set(d.fav.filter(i=>RID.has(i)))];
+for(const i of RID){const n=d.nota?.[i],e=d.ed?.[i];if(typeof n=='string'&&n.trim())o.nota[i]=n.slice(0,4000);
+if(e&&Array.isArray(e.l)){const l=e.l.filter(w=>Array.isArray(w)&&okK(w[0])&&w[1]>0&&w[1]<5000).slice(0,40).map(w=>[w[0],+w[1],w[2]?1:0]);if(l.length)o.ed[i]={l,s:Array.isArray(e.s)?e.s.filter(t=>typeof t=='string').slice(0,30).map(t=>t.slice(0,600)):null}}}
+for(const k in d.sw||{})if(Number.isInteger(d.sw[k])&&d.sw[k]>0&&d.sw[k]<9&&[...RID].some(i=>k.startsWith(i+'-')))o.sw[k]=d.sw[k];return o}
+let D=limpia(null);try{D=limpia(JSON.parse(localStorage.getItem(KEY))||{sw:JSON.parse(localStorage.getItem('creami-cambios'))})}catch{}
+let guardo=true;function guarda(){try{localStorage.setItem(KEY,JSON.stringify(D));guardo=true}catch{guardo=false}navigator.storage?.persist?.().catch(()=>{});return guardo}
+const FN=k=>F[k]?F[k][0]:esc(k.slice(2)),FV=k=>F[k]||['',0,0,0,0,0,0],CO=k=>IC[k]||'#c9a9b4',lista=r=>[...Object.entries(r.i).sort((a,b)=>b[1]-a[1]).map(w=>[...w,0]),...Object.entries(r.m||{}).sort((a,b)=>b[1]-a[1]).map(w=>[...w,1])];
 const gr=(g,f)=>{const x=g*f;return f==1?g:x>=20?Math.round(x/5)*5:Math.max(1,Math.round(x))};
 // filas efectivas de una receta: base u original
-function rows(r,base){const h=[];for(const mx of[0,1])for(const [k,g] of Object.entries((mx?r.m:r.i)||{}).sort((a,b)=>b[1]-a[1])){const o=!base&&SW[k]?.[sw[r.id+'-'+k]-1];h.push({k,g,mx,o,z:o?o[0].map(([a,f])=>[a,gr(g,f)]):[[k,g]]})}return h}
-function nut(r,base){const t={p:0,c:0,a:0,g:0,f:0,x:0,w:0},o={};for(const w of rows(r,base))for(const [k,g] of w.z)o[k]=(o[k]||0)+g;for(const k in o){const q=o[k]/100,v=F[k];t.p+=v[1]*q;t.c+=v[2]*q;t.a+=v[3]*q;t.g+=v[4]*q;t.f+=v[5]*q;t.x+=(v[6]||0)*q;t.w+=o[k]}t.k=4*t.p+4*t.c+9*t.g+2*t.f+t.x;return t}
+function rows(r,base){const l=!base&&D.ed[r.id]?.l||lista(r),vi=new Set();return l.map(([k,g,mx])=>{let id=r.id+'-'+k;if(vi.has(id))id+='~';vi.add(id);const o=!base&&SW[k]?.[D.sw[id]-1];return{k,g,mx,id,o,z:o?o[0].map(([a,f])=>[a,gr(g,f)]):[[k,g]]}})}
+function nut(r,base){const t={p:0,c:0,a:0,g:0,f:0,x:0,w:0},o={};for(const w of rows(r,base))for(const [k,g] of w.z)o[k]=(o[k]||0)+g;for(const k in o){const q=o[k]/100,v=FV(k);t.p+=v[1]*q;t.c+=v[2]*q;t.a+=v[3]*q;t.g+=v[4]*q;t.f+=v[5]*q;t.x+=(v[6]||0)*q;t.w+=o[k]}t.k=4*t.p+4*t.c+9*t.g+2*t.f+t.x;return t}
 const X={ // color bola, sombra, fondo, texto, bajada, programa, pasos, dato, alérgenos
 vainilla:{b:'#fff0c4',d:'#e0b765',bg:'#ffd35c',t:'La base madre. Desde aquí puedes inventar cualquier sabor.',pr:'LITE ICE CREAM',s:['Licúa todo 30 segundos, solo hasta que no queden grumos.','Vierte en el vaso, deja reposar 10 minutos para que baje la espuma y congela 24 horas.','Procesa en LITE ICE CREAM y repasa con RE-SPIN si hace falta.'],tip:'Cambia la esencia por canela y ralladura de naranja y queda con sabor a arroz con leche.'},
 chocolate:{b:'#7a4028',d:'#4a2113',bg:'#ffb39a',t:'Cacao de verdad, oscuro y denso, con más de 60 g de proteína en el vaso.',pr:'LITE ICE CREAM',s:['Mezcla el cacao con 100 g de la leche caliente hasta formar una pasta lisa.','Agrega el resto de la leche fría y los demás ingredientes. Licúa 30 segundos.','Congela 24 horas, procesa en LITE ICE CREAM y repasa con RE-SPIN.'],tip:'Usa pudín de chocolate si lo encuentras. Una pizca de café instantáneo resalta el cacao.'},
@@ -244,8 +265,12 @@ function art(r){const id=r.id,t=T[id],d=a=>a.map(q=>G(q[1],q[2],q[3],q[4],q[0]))
 const s=scoop(132,214,66,id)+scoop(268,214,66,id)+d(t.filter(q=>q[5]))+scoop(200,158,72,id);
 return `<svg class="art" viewBox="40 0 320 412" role="img" aria-label="Ilustración de helado de ${r.n.toLowerCase()}">${s}${d(t.filter(q=>!q[5]))}${v}</svg>`}
 // ---------- portada ----------
-{const G2=[['p','#ffd35c'],['y','#d6c2ff'],['s','#8fdcc8'],['c','#ffc08a'],['q','#a9d8ff']];
-$('#vit').innerHTML=G2.map(([k,bg])=>{const q=R.filter(r=>r.k==k);return `<section class="${q.length>3?'w':''}" style="background:${bg}"><h2>${KN[k]}</h2><div>${q.map(r=>`<a href="#${r.id}"><svg viewBox="0 -22 200 196" aria-hidden="true">${scoop(100,130,80,r.id)}${T[r.id].filter(a=>!a[5]).map(a=>G(100+(a[1]-200)*1.08,130+(a[2]-158)*1.08,a[3]*1.02,a[4],a[0])).join('')}</svg><span>${r.n}</span></a>`).join('')}</div></section>`}).join('')}
+const HE='<path d="M12 21C5 15.500 2.500 12 2.500 8.300A5 5 0 0 1 12 6A5 5 0 0 1 21.500 8.300C21.500 12 19 15.500 12 21Z" stroke-linejoin="round"/>';
+const BO=Object.fromEntries(R.map(r=>[r.id,`<svg viewBox="0 -22 200 196" aria-hidden="true">${scoop(100,130,80,r.id)}${T[r.id].filter(a=>!a[5]).map(a=>G(100+(a[1]-200)*1.08,130+(a[2]-158)*1.08,a[3]*1.02,a[4],a[0])).join('')}</svg>`]));
+function vitrina(){const fv=D.fav.map(i=>R.find(r=>r.id==i)),G2=[['p','#ffd35c'],['y','#d6c2ff'],['s','#8fdcc8'],['c','#ffc08a'],['q','#a9d8ff']],
+sec=(t,q,bg,c,id)=>`<section class="${c}" style="background:${bg}"${id?` id="${id}"`:''}><h2>${t}</h2><div>${q.map(r=>`<a href="#${r.id}">${BO[r.id]}${D.fav.includes(r.id)&&!id?`<svg class="hb" viewBox="0 0 24 24" role="img" aria-label="Favorito">${HE}</svg>`:''}<span>${r.n}</span></a>`).join('')}${id?[...Array((6-q.length%6)%6)].map((_,i)=>`<div class="va${i<(3-q.length%3)%3?'':' x'}"></div>`).join(''):''}</div></section>`;
+$('#vit').innerHTML=(fv.length?sec('Tus favoritos',fv,'#ff7d9f','w fa','favoritos'):'')+G2.map(([k,bg])=>{const q=R.filter(r=>r.k==k);return sec(KN[k],q,bg,q.length>3?'w':'')}).join('');
+$('#af').hidden=!fv.length;$('#af').innerHTML=`<svg viewBox="0 0 24 24" fill="#ff5c84" aria-hidden="true">${HE}</svg>Favoritos (${fv.length})`}
 // ---------- pasos ----------
 {const tub=(f,o='')=>P('M40 34H130L120 146H50Z','#fff','opacity=".35"')+P(f,'#ffc2d0')+o+L('M40 34H130L120 146H50Z','#fff',4),sn=(x,y)=>G(x,y,1,0,L('M0 -13V13M-11 -6.500L11 6.500M-11 6.500L11 -6.500','#fff',3.500));
 const S=[['Mezcla','Pesa todo en una pesa de cocina y licúa. Para los sorbetes, tritura bien la fruta.',tub('M43 66H127L120 146H50Z',L('M85 4V104','#ffd84d',7)+P('M66 104C66 88 104 88 104 104L98 120H72Z','#ffd84d')+L('M44 56H60','#ffd84d',4))],
@@ -254,37 +279,65 @@ const S=[['Mezcla','Pesa todo en una pesa de cocina y licúa. Para los sorbetes,
 ['Repasa y agrega','RE-SPIN (volver a girar) si está arenoso. Después el hoyo al centro, los trozos y MIX-IN (mezclar trozos).',tub('M42 56H72V120H98V56H128L120 146H50Z',[[80,112,0],[90,102,40],[80,92,70],[89,78,15],[81,64,50],[90,40,20],[78,18,60]].map(([a,b,q])=>G(a,b,1,q,'<rect x="-6" y="-5" width="12" height="10" rx="2.500" fill="#3b1220"/>')).join(''))]];
 $('#steps').innerHTML=S.map(s=>`<div><svg viewBox="20 -4 130 156" aria-hidden="true">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}
 // ---------- comparación ----------
-const N=Object.fromEntries(R.map(r=>[r.id,nut(r,1)])),M={k:['Calorías','kcal',0],p:['Proteína','g',1],a:['Azúcares','g',1]};let met='p',por=4;
+const N=Object.fromEntries(R.map(r=>[r.id,nut(r,1)])),M={k:['Calorías','kcal',0],p:['Proteína','g',1],a:['Azúcares','g',1]};let met='p';
 function bars(){const mx=Math.max(...R.map(r=>N[r.id][met])),q=[...R].sort((a,b)=>met=='p'?N[b.id].p-N[a.id].p:N[a.id][met]-N[b.id][met]);
 $('#met').innerHTML=Object.keys(M).map(k=>`<button data-k="${k}" aria-pressed="${k==met}">${M[k][0]}</button>`).join('');
 $('#bars').innerHTML=q.map(r=>`<a href="#${r.id}"><b>${r.n}</b><span><i style="width:calc((100% - 86px)*${N[r.id][met]/mx});background:${X[r.id].b};box-shadow:inset 0 -6px 0 ${X[r.id].d},inset 0 0 0 1px ${X[r.id].d}"></i>${nf(N[r.id][met]/4,M[met][2])} ${M[met][1]}</span></a>`).join('')}
 // ---------- recetas ----------
 function tubo(r){const o=rows(r).filter(w=>!w.mx).flatMap(w=>w.z),tot=o.reduce((a,b)=>a+b[1],0);let y=196,h='',id='t'+uid++;for(const [k,g] of o.sort((a,b)=>b[1]-a[1])){const z=Math.max(2.5,g/tot*168);y-=z;h+=`<rect x="0" y="${y}" width="78" height="${z+.6}" fill="${IC[k]}"/>`+(z>5?`<rect x="0" y="${y}" width="78" height="1.600" fill="#fff" opacity=".55"/>`:'')}
 return `<svg viewBox="0 0 78 206" role="img" aria-label="Capas del vaso según el peso de cada ingrediente"><clipPath id="${id}"><path d="M5 12H73L66 192Q65 198 59 198H19Q13 198 12 192Z"/></clipPath><g clip-path="url(#${id})">${h}<rect x="54" width="24" height="206" fill="#3b1220" opacity=".1"/></g>${L('M5 12L12 192Q13 198 19 198H59Q65 198 66 192L73 12','var(--ink)',2.500)}<rect x="1" y="4" width="76" height="11" rx="5" fill="var(--ink)"/></svg>`}
-function mac(r){const t=nut(r),e=[[4*t.p,'--p'],[4*t.c,'--c'],[9*t.g,'--g']],s=e.reduce((a,b)=>a+b[0],0),K=2*Math.PI*70;let o=0;
+function mac(r){const t=nut(r),e=[[4*t.p,'--p'],[4*t.c,'--c'],[9*t.g,'--g']],s=e.reduce((a,b)=>a+b[0],0)||1,K=2*Math.PI*70;let o=0;
 const ring=e.map(([v,c])=>{const l=v/s*K,h=`<circle cx="95" cy="95" r="70" fill="none" stroke="var(${c})" stroke-width="24" stroke-dasharray="${Math.max(0,l-3)} ${K}" stroke-dashoffset="${-o}" transform="rotate(-90 95 95)"/>`;o+=l;return h}).join('');
-const row=(n,v,c,x)=>`<div><span>${n}, ${nf(x/s*100)} % de la energía</span><b>${nf(v/por,1)} g</b><i><u style="width:${x/s*100}%;background:var(${c})"></u></i></div>`;
-return `<svg class="don" viewBox="0 0 190 190" role="img" aria-label="${nf(t.k/por)} kilocalorías">${ring}<text x="95" y="102" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="38">${nf(t.k/por)}</text><text x="95" y="122" text-anchor="middle" font-size="15" font-weight="600">kcal</text></svg><div class="mac">${row('Proteína',t.p,'--p',4*t.p)}${row('Carbohidratos',t.c,'--c',4*t.c)}${row('Grasas',t.g,'--g',9*t.g)}</div><p class="sub">Azúcares ${nf(t.a/por,1)} g. Fibra ${nf(t.f/por,1)} g. Peso ${nf(t.w/por)} g.</p><p class="sub">Alérgenos: ${aler(r)}. Revisa siempre las etiquetas.</p>`}
+const fl=(n,v,d,c,x)=>`<tr><td>${c?`<i style="background:var(${c})"></i>`:''}${n}${c?`<small>${nf(x/s*100)} % de energía</small>`:''}</td>${[4,2,1].map(p=>`<td>${nf(v/p,d)}${d?' g':''}</td>`).join('')}</tr>`,pr=rows(r).some(w=>w.z.some(z=>!F[z[0]]));
+return `<svg class="don" viewBox="0 0 190 190" role="img" aria-label="${nf(t.k/4)} kilocalorías por porción">${ring}<text x="95" y="98" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="38">${nf(t.k/4)}</text><text x="95" y="118" text-anchor="middle" font-size="14" font-weight="600">kcal/porción</text></svg>
+<table class="nu"><thead><tr><th>Según cuánto comas</th><th>Porción<br>(¼)</th><th>Medio<br>vaso</th><th>Vaso<br>entero</th></tr></thead><tbody>${fl('Calorías',t.k,0)}${fl('Proteína',t.p,1,'--p',4*t.p)}${fl('Carbohidratos',t.c,1,'--c',4*t.c)}${fl('Azúcares',t.a,1)}${fl('Grasas',t.g,1,'--g',9*t.g)}${fl('Fibra',t.f,1)}</tbody></table>
+<p class="sub">El vaso entero pesa ${nf(t.w)} g. Alérgenos: ${aler(r)}. Revisa siempre las etiquetas.</p>${pr?'<p class="av">Los ingredientes que escribiste a mano no suman a la nutrición ni a los alérgenos.</p>':''}`}
 function aler(r){const u=new Set(rows(r).flatMap(w=>w.z.map(z=>z[0]))),l=Object.keys(AL).filter(a=>AL[a].some(k=>u.has(k)));return l.length?l.length>1?l.slice(0,-1).join(', ')+' y '+l.at(-1):l[0]:'ninguno de los habituales'}
 const ICO='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h13l-4-4M17 13H4l4 4" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const tx=z=>z.length?z.map(([k,g])=>`${F[k][0]}, ${g} g`).join(' + '):'No usarlo';
-function fila(r,w){const id=r.id+'-'+w.k,al=SW[w.k],n=+sw[id]||0,z=w.z.length?w.z:[[w.k,0]];
-return `<div class="fi${w.o?' ch':''}"><div class="fl"><div>${z.map(([k,g])=>{const c=id+'_'+k;return `<label><input type="checkbox" id="${c}" ${ck[c]?'checked':''} style="--k:${IC[k]}"><span>${g?F[k][0]:'Sin '+F[k][0].toLowerCase()}</span><b>${g?g+' g':''}</b></label>`}).join('')}</div>${al?`<button class="sw" id="b-${id}" data-o="${id}" aria-expanded="${op==id}" aria-label="Cambiar ${F[w.k][0].toLowerCase()}">${ICO}</button>`:'<i class="sw"></i>'}</div>${w.o&&op!=id?`<p class="nt">${w.z.length?`En vez de ${F[w.k][0].toLowerCase()}. `:''}${w.o[1]}</p>`:''}${op==id?`<div class="op">${[[[[w.k,1]],'Receta original'],...al].map((o,i)=>`<button data-s="${id}" data-i="${i}" aria-pressed="${i==n}"><b>${tx(o[0].map(([k,f])=>[k,gr(w.g,f)]))}</b><span>${o[1]}</span></button>`).join('')}</div>`:''}</div>`}
-function ings(r){const q=rows(r),f=m=>q.filter(w=>w.mx==m).map(w=>fila(r,w)).join('');return `<p class="sub">Si te falta algo, toca las flechas para ver con qué cambiarlo.</p><div class="ing">${tubo(r)}<div>${f(0)}${r.m?`<p class="mx">Para agregar al final (MIX-IN)</p>${f(1)}`:''}${q.some(w=>w.o)?`<p class="sub">En la preparación, donde diga el ingrediente original, usa su reemplazo.</p><button class="rs" data-r="${r.id}">Volver a la receta original</button>`:''}</div></div>`}
+function fila(r,w){const id=w.id,al=SW[w.k],n=D.sw[id]||0,z=w.z.length?w.z:[[w.k,0]],ei=esc(id);
+return `<div class="fi${w.o?' ch':''}"><div class="fl"><div>${z.map(([k,g])=>{const c=id+'_'+k;return `<label><input type="checkbox" id="${esc(c)}" ${ck[c]?'checked':''} style="--k:${CO(k)}"><span>${g?FN(k):'Sin '+FN(k).toLowerCase()}</span><b>${g?nf(g,g%1?1:0)+' g':''}</b></label>`}).join('')}</div>${al?`<button class="sw" id="b-${ei}" data-o="${ei}" aria-expanded="${op==id}" aria-label="Cambiar ${FN(w.k).toLowerCase()}">${ICO}</button>`:'<i class="sw"></i>'}</div>${w.o&&op!=id?`<p class="nt">${w.z.length?`En vez de ${FN(w.k).toLowerCase()}. `:''}${w.o[1]}</p>`:''}${op==id?`<div class="op">${[[[[w.k,1]],'Ingrediente original'],...al].map((o,i)=>`<button data-s="${ei}" data-i="${i}" aria-pressed="${i==n}"><b>${tx(o[0].map(([k,f])=>[k,gr(w.g,f)]))}</b><span>${o[1]}</span></button>`).join('')}</div>`:''}</div>`}
+const tocada=r=>!!D.ed[r.id]||rows(r).some(w=>w.o);
+function ings(r){if(edt?.id==r.id)return edita(r);const q=rows(r),f=m=>q.filter(w=>w.mx==m).map(w=>fila(r,w)).join(''),b=q.filter(w=>!w.mx).reduce((a,w)=>a+w.z.reduce((x,z)=>x+z[1],0),0),m=f(1);
+return `<div class="hd"><h3>Ingredientes</h3><button data-e="1" id="e-${r.id}">Editar receta</button></div><p class="sub">Si te falta algo, toca las flechas para ver con qué cambiarlo.</p><div class="ing">${tubo(r)}<div>${f(0)}${m?`<p class="mx">Para agregar al final (MIX-IN)</p>${m}`:''}</div></div>${b>715?`<p class="av">La base pesa ${nf(b)} g. Puede superar la línea MAX FILL: no llenes el vaso por sobre ella.</p>`:''}${q.some(w=>w.o)?'<p class="sub">En la preparación, donde diga el ingrediente original, usa su reemplazo.</p>':''}${tocada(r)?`<button class="rs" data-r="1">Volver a la receta original</button>`:''}`}
+// ---------- edición ----------
+const pasos=r=>D.ed[r.id]?.s||X[r.id].s.filter(s=>!Array.isArray(s));
+function edita(r){const f=m=>edt.l.map((w,i)=>w[2]==m?`<div class="er"><span>${FN(w[0])}</span><input type="number" inputmode="decimal" min="0" step="any" id="g-${i}" value="${w[1]}" aria-label="Gramos de ${FN(w[0]).toLowerCase()}"><span>g</span><button data-x="${i}" aria-label="Quitar ${FN(w[0]).toLowerCase()}">×</button></div>`:'').join(''),m=f(1);
+return `<div class="hd"><h3>Editar ingredientes</h3></div>${f(0)}${m?`<p class="mx" style="font-weight:800;margin:14px 0 4px">Para agregar al final (MIX-IN)</p>${m}`:''}
+<div class="ad"><label class="lb" for="na" style="margin:0">Agregar un ingrediente</label><input type="text" id="na" list="nl" maxlength="60" placeholder="Nombre" autocomplete="off"><div><input type="number" inputmode="decimal" min="0" step="any" id="ng" placeholder="g" aria-label="Gramos"><select id="nm" aria-label="Cuándo se agrega"><option value="0">En la base</option><option value="1">Al final (MIX-IN)</option></select></div><button data-a="1">Agregar</button><p class="st" id="ne" role="status"></p></div>
+<label class="lb" for="ep" style="margin-top:18px">Preparación, un paso por línea</label><textarea id="ep" rows="9">${esc(edt.s)}</textarea>
+<div class="eb"><button class="ok" data-k="1">Guardar</button><button data-c="1">Cancelar</button></div>`}
+function lee(){edt.l.forEach((w,i)=>{const e=document.getElementById('g-'+i);if(e)w[1]=parseFloat(e.value)||0});edt.s=$('#ep').value}
+function prep(r){const x=X[r.id];if(edt?.id==r.id)return x.s.filter(Array.isArray).map(s=>`<li class="al">${s[0]}</li>`).join('')+'<li class="no">Estás editando los pasos junto a los ingredientes.</li>';const e=D.ed[r.id]?.s,al=x.s.filter(Array.isArray),l=e?[...al,...e]:x.s;return l.map(s=>Array.isArray(s)?`<li class="al">${s[0]}</li>`:`<li>${e?esc(s):s}</li>`).join('')}
 const cab=r=>{const t=nut(r);return `<div><strong>${nf(t.k/4)}</strong>kcal por porción</div><div><strong>${nf(t.p/4)} g</strong>de proteína</div>`};
-$('#recs').innerHTML=R.map(r=>{const x=X[r.id];return `<article class="rec" id="${r.id}"><div class="band top${x.dk?' dk':''}" style="background:${x.bg}"><div class="in"><div class="txt"><h2>${r.n}</h2><p>${x.t}</p><div class="big" data-h="${r.id}">${cab(r)}</div><p>Programa: <b>${x.pr}</b> (${GL[x.pr.split(" + ")[0]]}${r.m?", y luego mezclar trozos":""})</p></div>${art(r)}</div></div>
-<div class="band body"><div class="in"><section><h3>Ingredientes</h3><div data-g="${r.id}">${ings(r)}</div></section>
-<section><h3>Preparación</h3><ol>${x.s.map(s=>Array.isArray(s)?`<li class="al">${s[0]}</li>`:`<li>${s}</li>`).join('')}</ol><p class="tip">${x.tip}</p></section>
-<section><h3>Nutrición</h3><div data-n="${r.id}"></div></section></div></div></article>`}).join('');
-function porc(){$('#por').innerHTML=[[4,'¼ vaso'],[2,'½ vaso'],[1,'Entero']].map(([v,n])=>`<button data-v="${v}" aria-pressed="${v==por}">${n}</button>`).join('');document.querySelectorAll('[data-n]').forEach(e=>e.innerHTML=mac(R.find(r=>r.id==e.dataset.n)))}
+$('#recs').innerHTML=R.map(r=>{const x=X[r.id];return `<article class="rec" id="${r.id}"><div class="band top${x.dk?' dk':''}" style="background:${x.bg}"><div class="in"><div class="txt"><h2>${r.n}</h2><button class="fv" data-f="${r.id}" aria-pressed="${D.fav.includes(r.id)}"><svg viewBox="0 0 24 24" aria-hidden="true">${HE}</svg><span>${D.fav.includes(r.id)?'En favoritos':'Agregar a favoritos'}</span></button><p>${x.t}</p><div class="big" data-h="${r.id}">${cab(r)}</div><p>Programa: <b>${x.pr}</b> (${GL[x.pr.split(" + ")[0]]}${r.m?", y luego mezclar trozos":""})</p></div>${art(r)}</div></div>
+<div class="band body"><div class="in"><section data-g="${r.id}">${ings(r)}</section>
+<section><h3>Preparación</h3><ol data-p="${r.id}">${prep(r)}</ol><p class="tip">${x.tip}</p><div class="nota"><label for="n-${r.id}">Mis notas</label><textarea id="n-${r.id}" data-t="${r.id}" rows="3" maxlength="4000" placeholder="Cómo quedó, qué cambiarías la próxima vez">${esc(D.nota[r.id]||'')}</textarea><p class="st" role="status"></p></div></section>
+<section><h3>Nutrición</h3><div data-n="${r.id}">${mac(r)}</div></section></div></div></article>`}).join('');
 $('#met').onclick=e=>{const k=e.target.dataset.k;if(k){met=k;bars();$(`#met [data-k=${k}]`).focus()}};
-$('#por').onclick=e=>{const v=+e.target.dataset.v;if(v){por=v;porc();$(`#por [data-v="${v}"]`).focus()}};
-function pinta(id){const r=R.find(r=>r.id==id);$(`[data-g="${id}"]`).innerHTML=ings(r);$(`[data-n="${id}"]`).innerHTML=mac(r);$(`[data-h="${id}"]`).innerHTML=cab(r);try{localStorage.setItem('creami-cambios',JSON.stringify(sw))}catch{}}
+function pinta(id){const r=R.find(r=>r.id==id);for(const [a,f] of [['g',ings],['n',mac],['h',cab],['p',prep]])$(`[data-${a}="${id}"]`).innerHTML=f(r)}
+const dl=document.createElement('datalist');dl.id='nl';dl.innerHTML=Object.values(F).map(f=>`<option value="${f[0]}">`).join('');document.body.append(dl);
 $('#recs').addEventListener('change',e=>{if(e.target.type=='checkbox')ck[e.target.id]=e.target.checked});
-$('#recs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=b.closest('.rec').id,prev=op;let f='';
-if(d.o){op=op==d.o?'':d.o;f='b-'+d.o;const a=prev&&R.find(r=>prev.startsWith(r.id+'-')&&r.id!=id);if(a)pinta(a.id)}
-else if(d.s){if(+d.i)sw[d.s]=+d.i;else delete sw[d.s];op='';f='b-'+d.s}
-else if(d.r){for(const k in sw)if(k.startsWith(d.r+'-'))delete sw[k];op=''}else return;
-pinta(id);if(f)document.getElementById(f)?.focus({preventScroll:true})});
-bars();porc();if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+const rel={};$('#recs').addEventListener('input',e=>{const t=e.target.dataset.t;if(!t)return;const v=e.target.value,p=e.target.nextElementSibling;if(v.trim())D.nota[t]=v;else delete D.nota[t];p.textContent=guarda()?'Guardado en este teléfono':'No se pudo guardar: el navegador bloquea el almacenamiento';clearTimeout(rel[t]);if(guardo)rel[t]=setTimeout(()=>p.textContent='',2500)});
+$('#recs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=b.closest('.rec').id,r=R.find(r=>r.id==id),prev=op;let f='';
+if(d.f){D.fav=D.fav.includes(id)?D.fav.filter(i=>i!=id):[...D.fav,id];const on=D.fav.includes(id),y=b.getBoundingClientRect().top;b.setAttribute('aria-pressed',on);b.lastElementChild.textContent=on?'En favoritos':'Agregar a favoritos';guarda();vitrina();scrollTo({top:scrollY+b.getBoundingClientRect().top-y,behavior:'instant'});return}
+if(d.o){op=op==d.o?'':d.o;f='b-'+d.o;const a=prev&&R.find(q=>prev.startsWith(q.id+'-')&&q.id!=id);if(a)pinta(a.id)}
+else if(d.s){if(+d.i)D.sw[d.s]=+d.i;else delete D.sw[d.s];op='';f='b-'+d.s}
+else if(d.r){if(D.ed[id]&&!d.ok){d.ok=1;b.textContent='¿Borrar tus ediciones? Toca de nuevo';return}for(const k in D.sw)if(k.startsWith(id+'-'))delete D.sw[k];delete D.ed[id];op='';f='e-'+id}
+else if(d.e){const a=edt?.id;if(a&&a!=id){edt=null;pinta(a)}const l=[];for(const w of rows(r))for(const [k,g] of w.z){const y=l.find(q=>q[0]==k&&q[2]==w.mx);y?y[1]+=g:l.push([k,g,w.mx])}edt={id,l,s:pasos(r).join('\n')};op='';f='g-0'}
+else if(d.x){lee();edt.l.splice(+d.x,1);f='na'}
+else if(d.a){lee();const n=$('#na').value.trim(),g=parseFloat($('#ng').value);if(!n||!(g>0)){$('#ne').textContent='Escribe el nombre y los gramos.';return}const k=Object.keys(F).find(k=>F[k][0].toLowerCase()==n.toLowerCase())||'x:'+n,m=+$('#nm').value,y=edt.l.find(q=>q[0]==k&&q[2]==m);y?y[1]+=g:edt.l.push([k,g,m]);f='na'}
+else if(d.c){edt=null;f='e-'+id}
+else if(d.k){lee();const l=edt.l.filter(w=>w[1]>0);if(!l.length){$('#ne').textContent='La receta necesita al menos un ingrediente.';return}const st=edt.s.split('\n').map(t=>t.trim()).filter(Boolean),og=X[id].s.filter(s=>!Array.isArray(s));D.ed[id]={l,s:st.join('\n')==og.join('\n')||!st.length?null:st};for(const k in D.sw)if(k.startsWith(id+'-'))delete D.sw[k];edt=null;f='e-'+id}
+else return;
+guarda();pinta(id);if(f)document.getElementById(f)?.focus({preventScroll:!d.k&&!d.c?true:false})});
+// ---------- respaldo ----------
+const cod=()=>'CREAMI1.'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(D))));
+$('#cp').onclick=async()=>{const c=cod(),m=$('#cm');try{await navigator.clipboard.writeText(c);m.textContent='Código copiado. Pégalo en el otro teléfono.'}catch{$('#pg').value=c;$('#pg').select();m.textContent='Copia el código que aparece en el recuadro.'}};
+$('#im').onclick=()=>{const m=$('#cm');let n;try{const t=$('#pg').value.trim().replace(/\s/g,'');if(!t.startsWith('CREAMI1.'))throw 0;n=limpia(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.slice(8)),c=>c.charCodeAt(0)))))}catch{m.textContent='Ese código no es válido o está incompleto.';return}
+D.fav=[...new Set([...D.fav,...n.fav])];Object.assign(D.nota,n.nota);const ch=new Set([...Object.keys(n.ed),...R.map(r=>r.id).filter(i=>Object.keys(n.sw).some(k=>k.startsWith(i+'-')))]);
+for(const i of ch){delete D.ed[i];for(const k in D.sw)if(k.startsWith(i+'-'))delete D.sw[k];if(n.ed[i])D.ed[i]=n.ed[i]}Object.assign(D.sw,n.sw);edt=null;op='';const ok=guarda();vitrina();
+for(const r of R){pinta(r.id);document.getElementById('n-'+r.id).value=D.nota[r.id]||'';const b=$(`[data-f="${r.id}"]`),on=D.fav.includes(r.id);b.setAttribute('aria-pressed',on);b.lastElementChild.textContent=on?'En favoritos':'Agregar a favoritos'}
+$('#pg').value='';m.textContent=ok?'Listo: favoritos, notas y ediciones agregados.':'Se ven ahora, pero este navegador no permite guardarlos.'};
+vitrina();bars();if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }</script></body></html>
