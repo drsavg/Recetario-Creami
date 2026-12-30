@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Recetario Ninja Creami Deluxe</title>
+<meta name="claude:search" content="Recetario digital con 18 helados para la Ninja Creami Deluxe, con todas las cantidades en gramos. Se elige un sabor por categoría, se cambian ingredientes que faltan y se compara calorías, proteína y azúcares por porción o por vaso entero. Ilustrado con bolas de helado dibujadas, bandas de color por sabor y diagramas nutricionales. Libro de cocina, recetas de helado proteico, sorbetes, yogur helado y helados con queso crema o mascarpone.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Helados">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#241019);--ink:light-dark(#3b1220,#ffeaf0);--soft:light-dark(#76505c,#d3aab7);--line:light-dark(#f0d5dc,#4b2636);--tile:light-dark(#fff0f3,#351a26);--hot:light-dark(#c8154a,#ff7d9f);--p:light-dark(#d81e4a,#ff5c84);--c:light-dark(#f0a010,#ffc04a);--g:light-dark(#178f8a,#4fcbc4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,5vw,46px)}h3{font-size:21px}p{margin:0}a{color:inherit}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button{font:600 15px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}svg{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:#ff9fb6;color:#3b1220}.hero .in{display:grid;gap:22px}.hero h1{font-size:clamp(38px,6.6vw,72px)}.hero p{font-size:18px;max-width:56ch;margin-top:12px}
+#vit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+#vit section{grid-column:span 2;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}#vit .w{grid-column:1/-1}
+#vit h2{font-size:26px;padding:18px 20px 0}
+#vit section>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 10px 0}#vit .w>div{grid-template-columns:repeat(6,minmax(0,1fr))}
+#vit a{display:flex;flex-direction:column;text-decoration:none;text-align:center;font-weight:600;line-height:1.2;position:relative}
+#vit svg{width:100%;max-width:190px;margin:0 auto;position:relative;z-index:1;transition:transform .18s}#vit a:hover svg,#vit a:focus-visible svg{transform:translateY(-6px)}
+#vit a::before{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:62px;background:#fff}
+#vit span{position:relative;z-index:1;height:62px;padding:12px 4px 0;font-size:15px}
+@media(max-width:820px){#vit section{grid-column:1/-1}#vit .w>div{grid-template-columns:repeat(3,minmax(0,1fr))}#vit section:not(.w) svg{max-width:150px}}
+@media(max-width:420px){#vit span{font-size:14px;padding-inline:2px}#vit section>div{padding-inline:4px}}
+</style>
+<header class="band hero" id="sabores"><div class="in"><div><h1>18 helados para la Creami Deluxe</h1><p>Todo en gramos, calculado para el vaso grande. Toca un helado para ir a su receta.</p></div><nav id="vit" aria-label="Recetas por categoría"></nav></div></header>
+
+<style>
+.how{background:#c8154a;color:#fff}.how .in{display:grid;gap:26px}
+.warn{background:#ffd84d;color:#3b1220;border-radius:18px;padding:18px 20px}.warn ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px 24px}.steps svg{width:100%;max-width:170px;margin-bottom:10px}.steps p{font-size:16px;margin-top:6px}
+.how .fix{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 28px;border-top:1px solid #ffffff66;padding-top:20px}.fix b{display:block}
+</style>
+<section class="band how" id="como"><div class="in"><h2>Cómo se hace, en cuatro pasos</h2>
+<div class="warn"><h3>Antes de empezar</h3><ul>
+<li>No pases la línea MAX FILL (llenado máximo): la mezcla se expande al congelarse y al girar.</li>
+<li>No proceses hielo ni fruta congelada suelta. La fruta va siempre triturada y congelada dentro de la mezcla.</li>
+<li>Si se formó un cerro al congelar, raspa la superficie hasta dejarla plana. Girar con un cerro puede dañar la máquina.</li></ul></div>
+<div class="steps" id="steps"></div>
+<div class="fix"><p><b>Quedó arenoso o en polvo</b>Agrega 15 g de leche (jugo, si es sorbete) y usa RE-SPIN. Es normal en las recetas bajas en grasa.</p><p><b>Quedó un borde duro</b>Moja el vaso cerrado por fuera con agua tibia 30 segundos antes de girar.</p><p><b>Sobró helado</b>Aplana la superficie, congela y vuelve a pasarlo con el programa original, no con RE-SPIN.</p></div>
+</div></section>
+
+<style>
+.cmp .in{display:grid;gap:18px}.cmp p{max-width:66ch;color:var(--soft)}
+#bars{display:grid;gap:4px}#bars a{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);align-items:center;gap:4px 14px;min-height:44px;text-decoration:none}
+#bars b{font-weight:600}#bars span{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}#bars i{height:26px;border-radius:0 13px 13px 0;min-width:3px;flex:none}
+#bars a:hover b{text-decoration:underline}
+@media(max-width:560px){#bars{gap:10px}#bars a{grid-template-columns:minmax(0,1fr);gap:2px}#bars i{height:20px}}
+</style>
+<section class="band cmp" id="comparar"><div class="in"><h2>Los proteicos dan unos 15 g de proteína por porción; los más cremosos pasan de 280 kcal</h2>
+<div class="btns" id="met" role="group" aria-label="Ordenar por"></div><div id="bars"></div>
+<p>Por porción de un cuarto de vaso, unos 170 g, con los ingredientes originales.</p></div></section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:8px max(5vw,16px)}.bar .in{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.bar button{border-color:transparent;white-space:nowrap}.bar button[aria-pressed=true]{background:#ff9fb6;color:#3b1220;border-color:#ff9fb6}.bar b{font-size:15px}.bar a{margin-left:auto;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+@media(max-width:560px){.bar b{display:none}.bar .in{flex-wrap:nowrap}.bar .btns{flex-wrap:nowrap;gap:2px}.bar button{padding:0 9px}}
+.rec{scroll-margin-top:60px}
+.top{color:#3b1220}.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0 40px}
+.top.band{padding-block:0}.top h2{font-size:clamp(36px,6vw,62px)}.txt{padding-block:30px;display:grid;gap:14px}.txt p{max-width:44ch;font-size:18px}
+.top.dk{color:#fff}.big{display:flex;flex-wrap:wrap;gap:8px 30px}.big div{font-weight:600}.big strong{display:block;font:400 40px/1 Caprasimo,Georgia,serif}
+.art{align-self:end;width:100%;max-width:460px;margin:20px auto 0}
+.body.band{padding-block:34px clamp(48px,6vw,80px)}.body .in{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:34px 40px}
+.ing{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}
+.ing label{display:flex;gap:10px;align-items:center;min-height:40px;border-top:1px solid var(--line);cursor:pointer}.ing label:first-child{border:0}
+.ing input{appearance:none;width:20px;height:20px;border-radius:50%;margin:0;flex:none;background:var(--k);border:2px solid light-dark(#3b122044,#ffffff55);cursor:pointer}
+.ing input:checked{box-shadow:inset 0 0 0 5px var(--bg)}.ing input:checked~*{opacity:.5;text-decoration:line-through}
+.ing b{margin-left:auto;white-space:nowrap;flex:none}.fl{display:flex;align-items:flex-start}.fl>div{flex:1}.fi{border-top:1px solid var(--line)}.fi:first-child{border:0}.fl label{border:0!important;min-height:44px}.sw{width:40px;min-height:44px;padding:0;margin-left:6px;border:0;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--hot)}.sw[aria-expanded=true]{background:var(--tile)}
+.ch{background:var(--tile);border-radius:12px;padding-left:8px;margin-block:2px}.nt{font-size:14px;color:var(--soft);padding:0 8px 10px 0;line-height:1.35}
+.op{display:grid;gap:6px;padding:4px 0 12px}.op button{text-align:left;border-radius:12px;padding:10px 12px;border:1.5px solid var(--line);line-height:1.3;font-weight:400}.op b{display:block;margin:0;white-space:normal;font-weight:800}.op button[aria-pressed=true]{border-color:var(--ink)}.rs{margin-top:12px}.ing .mx{font-weight:800;padding:12px 0 4px}
+.body ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}.body ol li{counter-increment:s;padding-left:38px;position:relative}
+.body ol li:not(.al)::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 14px/26px Figtree,sans-serif;text-align:center}
+.body li.al{counter-increment:none;background:#ffd84d;color:#3b1220;border-radius:12px;padding:10px 14px;font-weight:600}
+.don{width:190px;margin:10px auto 14px}.don text{fill:var(--ink)}
+.mac{display:grid;gap:10px}.mac div{display:grid;gap:2px 10px;grid-template-columns:1fr auto}.mac i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--tile);overflow:hidden}.mac u{display:block;height:100%;border-radius:6px}
+.mac b{font-weight:800}.sub{color:var(--soft);font-size:15px;margin-top:12px}.tip{margin-top:16px;background:var(--tile);border-radius:14px;padding:12px 16px}
+@media(max-width:1000px){.body .in{grid-template-columns:repeat(2,minmax(0,1fr))}.body .in>:nth-child(1){grid-column:1/-1}}
+@media(max-width:680px){.ing{grid-template-columns:52px minmax(0,1fr);gap:12px}.top .in,.body .in{grid-template-columns:minmax(0,1fr)}.txt{padding-bottom:0}.art{max-width:330px;margin-top:6px}}
+</style>
+<div class="bar"><div class="in"><b>Mostrar nutrición por</b><div class="btns" id="por" role="group" aria-label="Tamaño de la porción"></div><a href="#sabores">Ver sabores</a></div></div>
+<main id="recs"></main>
+
+<style>.foot{background:#3b1220;color:#ffeaf0}.foot .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 44px}.foot p,.foot li{font-size:15px}.foot h3{margin-bottom:8px}.foot ul{margin:0;padding-left:18px;display:grid;gap:6px}</style>
+<footer class="band foot"><div class="in">
+<div><h3>Sobre los números</h3><p>Son estimaciones con valores promedio por 100 g. Tu proteína en polvo, yogur o manjar pueden variar: compara con la etiqueta. Los carbohidratos son disponibles, es decir, sin fibra ni alulosa.</p></div>
+<div><h3>Al cambiar ingredientes</h3><ul><li>Los gramos, la nutrición y los alérgenos se recalculan solos, y el cambio queda guardado en tu teléfono.</li><li>El azúcar y la grasa mantienen blando el helado. Si bajas ambos, espera un resultado más duro y usa RE-SPIN.</li><li>La alulosa y el eritritol en cantidad pueden caer pesados. Un vaso proteico completo lleva de 30 a 35 g.</li></ul></div>
+<div><h3>De dónde salen</h3><p>Son adaptaciones propias, aún sin probar en la máquina. Las proporciones y la técnica se basan en la <a href="https://cdn.shopify.com/s/files/1/0511/5900/7386/files/NC501ANZ_IG_30Recipe_MP_Mv3_LR.pdf">guía oficial de la Deluxe</a>, <a href="https://legionathletics.com/ninja-creami-protein-ice-cream-recipes/">Legion Athletics</a>, <a href="https://www.lambertslately.com/ninja-creami-protein-ice-cream">Lamberts Lately</a> y <a href="https://fussfreeflavours.com/ninja-creami-mango-frozen-yogurt-froyo/">Fuss Free Flavours</a>.</p></div>
+</div></footer>
+<script>{
+// por 100 g: [proteína, carbohidratos disponibles, azúcares, grasa, fibra, kcal extra]
+const F={
+ld:['Leche descremada',3.4,5,5,.1,0],le:['Leche entera',3.2,4.8,4.8,3.3,0],wv:['Proteína en polvo de vainilla',75,8,6,6,0],wc:['Proteína en polvo de chocolate',72,10,6,6,1],
+yg:['Yogur griego natural descremado',10.2,3.6,3.2,.4,0],co:['Queso cottage',11,4.3,4,2.3,0],ql:['Queso crema light',7.9,8.1,6,15,0],qc:['Queso crema',6.2,5.5,3.8,34,0],
+cr:['Crema para batir (35 %)',2.5,3,3,35,0],az:['Azúcar',0,100,100,0,0],al:['Alulosa',0,0,0,0,0,40],pu:['Pudín instantáneo sin azúcar',1,83,0,.5,0],
+ca:['Cacao amargo en polvo',20,21,2,14,33],ox:['Galletas de chocolate rellenas',5,68,38,20,3],ma:['Galletas tipo maría',7,73,20,11,2.5],fr:['Frutillas',.7,5.7,4.9,.3,2],
+ar:['Arándanos',.7,12.1,10,.3,2.4],mg:['Mango en cubos',.8,13.4,13.4,.4,1.6],mr:['Pulpa de maracuyá colada',.4,13.4,13,.1,.2],ch:['Pulpa de chirimoya sin semillas',1.6,14.7,12.9,.7,3],
+na:['Jugo de naranja',.7,10.2,8.4,.2,.2],pi:['Piña',.5,11.7,9.9,.1,1.4],me:['Hojas de menta',3.3,6,0,.7,8],li:['Jugo de limón',.4,6.6,2.5,.2,.3],
+lu:['Pulpa de lúcuma',1.5,23.7,11,.5,1.3],mj:['Manjar',6.8,55,50,7.4,0],nu:['Nueces picadas',15,7,2.6,65,6.7],mm:['Mantequilla de maní',22,16,8,50,5],
+cx:['Chocolate 70 % picado',7.8,35,24,43,11],cf:['Café instantáneo',12,41,0,.5,0],cn:['Canela en polvo',4,27,2,1.2,53],va:['Esencia de vainilla',0,5,5,0,0],sa:['Sal',0,0,0,0,0],xa:['Goma xantana',0,0,0,0,77],ag:['Agua',0,0,0,0,0],
+mp:['Mascarpone',4.5,4,4,41,0],fb:['Frambuesas',1.2,5.4,4.4,.7,6.5],lc:['Leche condensada',7.9,54.4,54.4,8.7,0],zn:['Zanahoria cocida',.8,5.2,3.5,.2,3],ps:['Pistachos molidos',20,17,7.7,45,10.6],
+pz:['Pistachos picados',20,17,7.7,45,10.6],gc:['Galletas de champaña',8,78,40,5,1.5],rl:['Ralladura de limón',1.5,5.4,4,.3,10.6],
+// reemplazos
+lp:['Leche descremada alta en proteína',6,4.9,4.9,.3,0],ll:['Leche sin lactosa descremada',3.4,5,5,.1,0],ba:['Bebida de almendras sin azúcar',.5,.3,.1,1.1,.3],bv:['Bebida de avena',1,7,4,1.5,.8],ev:['Leche evaporada',6.8,10,10,7.6,0],
+pv:['Proteína vegetal en polvo',72,7,2,7,4],lq:['Leche descremada en polvo',35,51,51,.8,0],yn:['Yogur natural entero',3.5,4.7,4.7,3.3,0],yv:['Yogur vegetal natural',1.5,4,2,5,.5],ri:['Ricotta',11.4,5.1,.3,7.9,0],qs:['Quesillo',12,4,3,6,0],
+er:['Eritritol',0,0,0,0,0],ga:['Jarabe de agave',0,76,68,0,.2],mz:['Maicena',0,88,0,0,1],go:['Galletas de avena',7,66,25,18,5],cl:['Chocolate de leche picado',7.6,57,52,30,3.4],
+dz:['Durazno',.9,8.4,8.4,.3,1.5],mo:['Moras',1.4,4.3,4.3,.5,5.3],pl:['Plátano maduro',1.1,20,12.2,.3,2.6],pe:['Pera cocida',.4,12,9.8,.1,3.1],md:['Jugo de mandarina',.5,10,8.9,.2,.2],mt:['Melón',.6,8,8,.2,.9],ab:['Hojas de albahaca',3.2,1,.3,.6,1.6],
+hl:['Harina de lúcuma',4,80,35,2.4,6],cm:['Camote cocido',1.5,15,6,.1,2.5],zp:['Zapallo cocido',1,6,3,.1,2],cc:['Crema de coco en lata',2,3.5,2.5,21,.5],
+ma2:['Mantequilla de almendras',21,9,4.4,55,10],am:['Almendras picadas',21,9,4.4,50,12.5],ap:['Almendras molidas',21,9,4.4,50,12.5],av:['Avellanas',15,7,4.3,61,9.7],mn:['Maní tostado',25.8,7.6,4.7,49,8.5],
+ex:['Café expreso',.1,1.7,0,.2,0],cd:['Café descafeinado instantáneo',12,41,0,.5,0],bz:['Bizcochuelo',5.5,60,35,3,.7],lm:['Jugo de limón de Pica',.4,6.6,2.5,.2,.3],nm:['Nuez moscada',6,28,3,36,21]};
+// reemplazos por ingrediente: [[ingrediente, factor en peso]...], nota
+const OM=n=>[[],n];
+const LD=[[[['lp',1]],'Suma proteína sin cambiar la textura.'],[[['ll',1]],'Queda un poco más dulce.'],[[['le',1]],'Más cremoso y con más calorías.'],[[['ba',1]],'Baja la proteína y queda más duro: probablemente necesite RE-SPIN.']],
+LE=[[[['ev',.6],['ag',.4]],'Leche evaporada diluida. Queda muy parecido.'],[[['ld',1]],'Menos cremoso. Quizás necesite RE-SPIN.'],[[['bv',1]],'La mejor bebida vegetal para esto, con un leve sabor a cereal.']],
+WH=[[[['pv',1]],'Absorbe más líquido: agrega 30 g extra de leche.'],[[['lq',1]],'Sin proteína en polvo. Baja la proteína y sube el azúcar; usa 10 g menos de endulzante.']],
+FF=(a,n='El sabor cambia, el método es igual.')=>[[[a,1]],n],PI='Pélalas y tuéstalas antes.';
+const SW={ld:LD,ll:LD,le:LE,wv:WH,wc:[...WH,[[['wv',.85],['ca',.15]],'Proteína de vainilla más cacao.']],
+yg:[[[['yn',1]],'Cuélalo una hora en un paño para sacar el suero. Tiene menos proteína.'],[[['co',1]],'Licúalo un minuto entero, hasta que quede liso.'],[[['yv',1]],'Opción sin lácteos. Tiene menos proteína.']],
+co:[[[['ri',1]],'Licúala bien. Queda más suave y algo más calórica.'],[[['qs',.8],['ld',.2]],'Quesillo licuado con un poco de leche.'],[[['yg',1]],'Más ácido y con menos calorías.']],
+ql:[[[['qc',.6],['yg',.4]],'Queso crema normal con yogur griego.'],[[['ri',1]],'Licúala muy bien para que no quede granulosa.'],[[['yg',1]],'Más liviano y más ácido.']],
+qc:[[[['mp',1]],'Más suave y menos ácido.'],[[['ri',.7],['cr',.3]],'Ricotta con crema, bien licuadas.'],[[['ql',1]],'Tiene menos grasa: queda más duro y quizás necesite RE-SPIN.']],
+mp:[[[['qc',.6],['cr',.4]],'El reemplazo clásico. Mézclalos sin batir de más.'],[[['ri',.5],['cr',.5]],'Licúa la ricotta antes de agregar la crema.'],[[['qc',1]],'Más ácido, con sabor a cheesecake.']],
+cr:[[[['mp',.8],['le',.2]],'Mascarpone aligerado con leche.'],[[['ev',1]],'Mucho menos grasa: queda más duro.'],[[['cc',1]],'Deja sabor a coco.']],
+az:[[[['ga',1.1]],'Queda un poco más blando.'],[[['al',1.2]],'Baja las calorías y se mantiene blando. En cantidad puede caer pesada.'],[[['er',1]],'Baja las calorías, pero el helado queda bastante más duro.']],
+al:[[[['az',.75]],'Buena textura, pero suma azúcar.'],[[['er',.9]],'Queda más duro: usa RE-SPIN.'],[[['ga',.8]],'Queda blando y suma azúcar.']],
+pu:[[[['xa',.1]],'Agrégala con la licuadora andando para que no forme grumos.'],[[['mz',.8]],'Cuécela en 100 g de la leche hasta que espese y deja enfriar.'],OM('Se puede, pero queda más arenoso. Usa RE-SPIN.')],
+ca:[[[['cx',1.5]],'Derrítelo con parte de la leche caliente.']],
+ox:[[[['ma',1]],'Sabor más suave.'],[[['cx',.7]],'Sin galletas: trozos de chocolate amargo.'],[[['go',1]],'Más rústico.']],
+ma:[[[['go',1]],'Más sabor a mantequilla.'],[[['gc',1]],'Más aireadas: agrégalas justo antes de servir.'],[[['am',.7]],'Sin galletas, con el crujiente de la almendra.']],
+gc:[[[['bz',1]],'En cubos y ojalá del día anterior.'],[[['ma',1]],'Más crujientes y menos esponjosas.']],
+fr:[FF('fb','Más ácido. Cuélalas si te molestan las pepitas.'),FF('dz'),FF('ar')],fb:[FF('fr','Más dulce y suave.'),FF('mo')],ar:[FF('mo'),FF('fr'),FF('fb','Más ácido.')],
+mg:[FF('dz'),FF('pi','Cuélala después de licuar.')],mr:[[[['na',.6],['li',.4]],'Naranja con limón, para mantener la acidez.'],[[['li',.6]],'Más ácido y menos aromático.']],
+ch:[FF('pl','Cambia el sabor, pero queda muy cremoso.'),FF('pe','Pélala y cuécela antes. Queda más suave.')],na:[FF('md'),[[['pi',1]],'Licúa la piña y cuélala.']],
+pi:[FF('mg'),FF('mt','Más suave. Agrega 10 g más de limón.')],me:[FF('ab','Va muy bien con la piña.'),[[['rl',.6]],'Más cítrico.'],OM('Queda un sorbete de piña clásico.')],
+li:[FF('lm','Más aromático.'),FF('mr','Cambia un poco el sabor.')],rl:[OM('Queda con menos aroma.')],
+lu:[[[['hl',.3],['le',.7]],'Harina de lúcuma hidratada en leche 10 minutos.'],[[['cm',1]],'Cocido y molido. Textura muy parecida, sabor más suave.']],
+mj:[[[['lc',1]],'Más dulce y con menos sabor a caramelo.']],lc:[[[['lq',.3],['az',.45],['ag',.25]],'Casera: licúa todo con el agua caliente y deja enfriar.'],[[['mj',1]],'Queda con sabor a caramelo.']],
+nu:[[[['am',1]],PI],[[['av',1]],PI],[[['mn',1]],'Usa maní sin sal.']],ps:[[[['ap',1]],'Pierde el color verde.'],[[['av',1]],'Muélelas bien antes.']],pz:[[[['am',1]],PI],[[['nu',1]],'Más intensas.']],
+mm:[[[['ma2',1]],'Sabor más suave.'],[[['mn',1]],'Licúalo largo rato con la leche tibia hasta que no se sienta.']],
+cx:[[[['cl',1]],'Más dulce.'],[[['ox',1.2]],'Trozos de galleta en vez de chocolate.']],
+cf:[[[['ex',5]],'Descuenta esos gramos de la leche.'],[[['cd',1]],'Para comerlo de noche.']],
+zn:[FF('zp','Escúrrelo muy bien.'),FF('cm')],cn:[[[['nm',.3]],'Es más fuerte: usa solo una pizca.'],OM('Queda con menos aroma.')],
+va:[OM('Queda con menos aroma.')],sa:[OM('Resalta el sabor, pero no es indispensable.')],xa:[[[['pu',8]],'Aporta la misma suavidad.'],OM('Puede quedar algo más arenoso.')]};
+const AL={leche:'ld lp ll le ev wv wc lq yg yn co ql qc cr mp ri qs mj lc cl bz',gluten:'ox ma gc go bz bv',huevo:'gc bz',soya:'ox cx cl pv yv',maní:'mm mn',almendras:'ma2 am ap ba',nueces:'nu',avellanas:'av',pistacho:'ps pz'};
+for(const k in AL)AL[k]=AL[k].split(' ');
+const R=[
+{id:'vainilla',n:'Vainilla proteica',k:'p',i:{ld:480,yg:100,wv:45,al:30,pu:10,va:5,sa:1}},
+{id:'chocolate',n:'Chocolate intenso',k:'p',i:{ld:490,yg:80,wc:45,al:35,ca:20,pu:10,sa:1}},
+{id:'galletas',n:'Galletas y crema',k:'p',i:{ld:480,wv:45,ql:45,al:30,pu:10,va:5,sa:1},m:{ox:44}},
+{id:'cheesecake',n:'Cheesecake de frutilla',k:'p',i:{co:250,fr:230,ld:100,al:35,wv:30,li:10,sa:1},m:{ma:20}},
+{id:'mani',n:'Maní y chocolate',k:'p',i:{ld:510,wc:40,mm:40,al:35,ca:12,pu:8,sa:1},m:{cx:20}},
+{id:'capuchino',n:'Capuchino',k:'p',i:{ld:530,wv:45,ql:40,al:35,pu:10,cf:6,cn:1}},
+{id:'mango',n:'Mango y maracuyá',k:'y',i:{yg:330,mg:270,mr:45,az:35}},
+{id:'arandano',n:'Arándano y limón',k:'y',i:{yg:370,ar:240,az:45,li:20,xa:1}},
+{id:'chirimoya',n:'Chirimoya alegre',k:'s',i:{ch:420,na:200,az:50,li:10}},
+{id:'pina',n:'Piña y menta',k:'s',i:{pi:520,ag:70,az:65,li:20,me:5}},
+{id:'lucuma',n:'Lúcuma cremosa',k:'c',i:{le:250,lu:200,cr:130,az:75,qc:20,sa:1}},
+{id:'manjar',n:'Manjar y nuez',k:'c',i:{le:370,cr:160,mj:120,qc:20,sa:1},m:{nu:35}},
+{id:'tiramisu',n:'Tiramisú',k:'q',i:{le:400,mp:170,az:75,cf:8,va:5,sa:1},m:{gc:40,ca:5}},
+{id:'pistacho',n:'Pistacho y mascarpone',k:'q',i:{le:420,mp:110,az:75,ps:70,sa:1},m:{pz:20}},
+{id:'frambuesa',n:'Frambuesa y mascarpone',k:'q',i:{fb:230,le:200,mp:140,az:85,li:10,sa:1}},
+{id:'pie-limon',n:'Pie de limón',k:'q',i:{le:300,lc:150,qc:120,li:85,rl:3,sa:1},m:{ma:30}},
+{id:'zanahoria',n:'Torta de zanahoria',k:'q',i:{le:290,zn:160,qc:130,az:80,va:5,cn:2,sa:1},m:{nu:30}},
+{id:'maracuya',n:'Cheesecake de maracuyá',k:'q',i:{ld:220,yg:200,ql:120,mr:70,wv:35,al:35,sa:1}}];
+let sw={},ck={},op='';
+try{sw=JSON.parse(localStorage.getItem('creami-cambios'))||{}}catch{}
+const gr=(g,f)=>{const x=g*f;return f==1?g:x>=20?Math.round(x/5)*5:Math.max(1,Math.round(x))};
+// filas efectivas de una receta: base u original
+function rows(r,base){const h=[];for(const mx of[0,1])for(const [k,g] of Object.entries((mx?r.m:r.i)||{}).sort((a,b)=>b[1]-a[1])){const o=!base&&SW[k]?.[sw[r.id+'-'+k]-1];h.push({k,g,mx,o,z:o?o[0].map(([a,f])=>[a,gr(g,f)]):[[k,g]]})}return h}
+function nut(r,base){const t={p:0,c:0,a:0,g:0,f:0,x:0,w:0},o={};for(const w of rows(r,base))for(const [k,g] of w.z)o[k]=(o[k]||0)+g;for(const k in o){const q=o[k]/100,v=F[k];t.p+=v[1]*q;t.c+=v[2]*q;t.a+=v[3]*q;t.g+=v[4]*q;t.f+=v[5]*q;t.x+=(v[6]||0)*q;t.w+=o[k]}t.k=4*t.p+4*t.c+9*t.g+2*t.f+t.x;return t}
+const X={ // color bola, sombra, fondo, texto, bajada, programa, pasos, dato, alérgenos
+vainilla:{b:'#fff0c4',d:'#e0b765',bg:'#ffd35c',t:'La base madre. Desde aquí puedes inventar cualquier sabor.',pr:'LITE ICE CREAM',s:['Licúa todo 30 segundos, solo hasta que no queden grumos.','Vierte en el vaso, deja reposar 10 minutos para que baje la espuma y congela 24 horas.','Procesa en LITE ICE CREAM y repasa con RE-SPIN si hace falta.'],tip:'Cambia la esencia por canela y ralladura de naranja y queda con sabor a arroz con leche.'},
+chocolate:{b:'#7a4028',d:'#4a2113',bg:'#ffb39a',t:'Cacao de verdad, oscuro y denso, con más de 60 g de proteína en el vaso.',pr:'LITE ICE CREAM',s:['Mezcla el cacao con 100 g de la leche caliente hasta formar una pasta lisa.','Agrega el resto de la leche fría y los demás ingredientes. Licúa 30 segundos.','Congela 24 horas, procesa en LITE ICE CREAM y repasa con RE-SPIN.'],tip:'Usa pudín de chocolate si lo encuentras. Una pizca de café instantáneo resalta el cacao.'},
+galletas:{b:'#f6f0ea',d:'#c9b9b0',bg:'#9fc4ff',t:'Vainilla cremosa con trozos de galleta que siguen crujientes.',pr:'LITE ICE CREAM + MIX-IN',s:['Licúa todo menos las galletas y congela 24 horas.','Procesa en LITE ICE CREAM. Si queda arenoso, haz el RE-SPIN ahora.',['No uses RE-SPIN después de agregar las galletas: las muele por completo.'],'Haz un hoyo de unos 4 cm de ancho hasta el fondo, echa las galletas en trozos y usa MIX-IN.'],tip:'Son unas cuatro galletas. Guarda media para decorar.'},
+cheesecake:{b:'#ff8fa6',d:'#d44a6b',bg:'#ffe08a',t:'El cottage licuado desaparece y deja sabor a cheesecake.',pr:'LITE ICE CREAM + MIX-IN',s:['Licúa el cottage con la leche un minuto entero, hasta que quede liso.','Suma las frutillas y el resto, menos las galletas. Licúa de nuevo y congela 24 horas.','Procesa en LITE ICE CREAM y haz el RE-SPIN si hace falta.','Abre un hoyo al centro, agrega las galletas trituradas y usa MIX-IN.'],tip:'Con frutillas congeladas también funciona: descongélalas antes de licuar.'},
+mani:{b:'#c98a4b',d:'#8d5524',bg:'#ffc79a',t:'Maní salado y trozos de chocolate amargo. El más contundente de los proteicos.',pr:'LITE ICE CREAM + MIX-IN',s:['Entibia la mantequilla de maní con 100 g de leche y revuelve hasta que se disuelva.','Licúa con todo lo demás, menos el chocolate picado, y congela 24 horas.','Procesa en LITE ICE CREAM y haz el RE-SPIN si hace falta.','Abre un hoyo al centro, agrega el chocolate en trozos chicos y usa MIX-IN.'],tip:'Elige mantequilla de maní sin azúcar, de las que solo llevan maní.'},
+capuchino:{b:'#d9b48c',d:'#a5794d',bg:'#8b4a34',dk:1,t:'Café con leche espumosa y canela, en versión helado.',pr:'LITE ICE CREAM',s:['Disuelve el café en 50 g de la leche caliente y deja enfriar.','Licúa con el resto de los ingredientes y congela 24 horas.','Procesa en LITE ICE CREAM y repasa con RE-SPIN.'],tip:'Usa café descafeinado si lo vas a comer de noche.'},
+mango:{b:'#ffb52e',d:'#dd7a0c',bg:'#ff8a5c',t:'Tropical y ácido. Cuatro ingredientes y nada de polvos.',pr:'FROZEN YOGURT',s:['Licúa el mango con el azúcar y el maracuyá hasta que quede liso.','Incorpora el yogur con una cuchara, sin batir de más, y congela 24 horas.','Procesa en FROZEN YOGURT y repasa con RE-SPIN si queda firme.'],tip:'Cuela el maracuyá para sacar las pepas. Con dos o tres frutas salen los 45 g.'},
+arandano:{b:'#8f6bd0',d:'#583a96',bg:'#d6c2ff',t:'Color intenso, muy fresco y con unos 10 g de proteína por porción.',pr:'FROZEN YOGURT',s:['Calienta los arándanos con el azúcar 5 minutos, hasta que revienten. Deja enfriar.','Licúa con el limón y la goma xantana, incorpora el yogur y congela 24 horas.','Procesa en FROZEN YOGURT y repasa con RE-SPIN si hace falta.'],tip:'Agrega la xantana con la licuadora andando para que no forme grumos.'},
+chirimoya:{b:'#fbf6dc',d:'#d2c58a',bg:'#8fcf7a',t:'El postre chileno de siempre, convertido en sorbete.',pr:'SORBET',s:[['Saca todas las pepas de la chirimoya antes de licuar. Son tóxicas si se muelen y además pueden dañar la cuchilla.'],'Licúa la pulpa limpia con el jugo de naranja, el azúcar y el limón.','Congela 24 horas y procesa en SORBET. Repasa con RE-SPIN si queda duro.'],tip:'Fuera de temporada, usa pulpa congelada sin pepas y descongélala antes.'},
+pina:{b:'#ffe25e',d:'#dcae14',bg:'#5cc9b5',t:'Casi pura fruta. Ideal después de un asado.',pr:'SORBET',s:['Licúa la piña con el agua, el azúcar, el limón y la menta por un minuto.','Pasa la mezcla por un colador para sacar las fibras y congela 24 horas.','Procesa en SORBET y repasa con RE-SPIN si queda duro.'],tip:'No bajes mucho el azúcar: es lo que evita que el sorbete quede como hielo.'},
+lucuma:{b:'#f0a24a',d:'#bd6a1c',bg:'#ffe3b0',t:'Con crema de verdad, para servir de a poco.',pr:'ICE CREAM',s:['Ablanda el queso crema 10 segundos en el microondas y mézclalo con el azúcar.','Licúa con la lúcuma y la leche hasta que quede liso.','Agrega la crema al final, revuelve sin batir y congela 24 horas.','Procesa en ICE CREAM.'],tip:'La pulpa congelada de supermercado funciona perfecto.'},
+manjar:{b:'#c9803f',d:'#8c4c1b',bg:'#ff9fb6',t:'El más goloso del libro, con nueces tostadas.',pr:'ICE CREAM + MIX-IN',s:['Entibia 100 g de leche y disuelve el manjar y el queso crema.','Agrega el resto de la leche, la sal y la crema. Revuelve sin batir y congela 24 horas.','Procesa en ICE CREAM.','Abre un hoyo al centro, agrega las nueces picadas y usa MIX-IN.'],tip:'Tuesta las nueces 6 minutos en el sartén y espera a que se enfríen.'},
+tiramisu:{b:'#f6e3c4',d:'#bd8f5e',bg:'#f59e86',t:'Mascarpone, café y galletas de champaña. Sin huevo crudo.',pr:'ICE CREAM + MIX-IN',s:['Calienta 100 g de leche y disuelve el café y el azúcar. Deja enfriar por completo.',['No batas el mascarpone de más: se corta y el helado queda granuloso.'],'Suelta el mascarpone con una cuchara y agrega de a poco el café y el resto de la base. Congela 24 horas.','Procesa en ICE CREAM.','Abre un hoyo al centro, agrega las galletas en trozos y el cacao, y usa MIX-IN.'],tip:'Si quieres más café, pinta las galletas con un poco de café cargado justo antes del MIX-IN.'},
+pistacho:{b:'#c3d583',d:'#86a044',bg:'#fff0a0',t:'Pistacho de verdad, con el mascarpone haciendo de crema.',pr:'ICE CREAM + MIX-IN',s:['Licúa los pistachos molidos con la leche tibia, el azúcar y la sal por un minuto.','Deja enfriar, incorpora el mascarpone sin batir de más y congela 24 horas.','Procesa en ICE CREAM.','Abre un hoyo al centro, agrega los pistachos picados y usa MIX-IN.'],tip:'Compra pistachos sin sal. Si solo encuentras salados, elimina la sal de la receta.'},
+frambuesa:{b:'#ef6390',d:'#ae2658',bg:'#bfe3ff',t:'La acidez de la frambuesa corta la grasa del mascarpone.',pr:'ICE CREAM',s:['Licúa las frambuesas con el azúcar y el limón. Cuélalas si te molestan las pepitas.','Suelta el mascarpone con la leche y la sal, e incorpora la fruta. Congela 24 horas.','Procesa en ICE CREAM y repasa con RE-SPIN si hace falta.'],tip:'Con frambuesas congeladas queda igual de bien. Descongélalas antes de licuar.'},
+'pie-limon':{b:'#fff4ad',d:'#dbc044',bg:'#7fd0e8',t:'Queso crema, leche condensada y mucho limón, con trozos de galleta.',pr:'ICE CREAM + MIX-IN',s:['Licúa el queso crema a temperatura ambiente con la leche condensada, la leche y la sal.','Agrega el jugo y la ralladura al final. Es normal que la mezcla espese. Congela 24 horas.','Procesa en ICE CREAM y haz el RE-SPIN si hace falta.','Abre un hoyo al centro, agrega las galletas en trozos y usa MIX-IN.'],tip:'Ralla solo la parte de color de la cáscara. Lo blanco amarga.'},
+zanahoria:{b:'#f7ad6c',d:'#c76f29',bg:'#a9d68b',t:'El relleno y la torta juntos: queso crema, canela y nueces.',pr:'ICE CREAM + MIX-IN',s:['Cuece la zanahoria hasta que esté muy blanda, escúrrela y pésala ya cocida.','Licúala con la leche, el azúcar, la canela y la vainilla hasta que quede lisa.','Suma el queso crema a temperatura ambiente, licúa de nuevo y congela 24 horas.','Procesa en ICE CREAM y haz el RE-SPIN si hace falta.','Abre un hoyo al centro, agrega las nueces y usa MIX-IN.'],tip:'Una pizca de jengibre y nuez moscada la acerca más a la torta.'},
+maracuya:{b:'#ffd970',d:'#df9f18',bg:'#b999e6',t:'La opción proteica con queso crema: ácida, cremosa y sin azúcar agregada.',pr:'LITE ICE CREAM',s:['Licúa el queso crema con la leche hasta que no queden grumos.','Agrega el yogur, la proteína en polvo, la alulosa y la sal. Licúa 20 segundos.','Incorpora el maracuyá al final con una cuchara y congela 24 horas.','Procesa en LITE ICE CREAM y repasa con RE-SPIN.'],tip:'Sirve con una cucharada de maracuyá fresco, con pepas y todo.'}};
+const IC={ld:'#eaf2fb',le:'#f4f1e4',wv:'#ffe08a',wc:'#8a4b2f',yg:'#ffffff',co:'#fdf3d8',ql:'#ffe9c9',qc:'#ffe9c9',cr:'#fff6dd',az:'#dfe6ee',al:'#c9d9ea',pu:'#f6c667',ca:'#5a2a18',ox:'#33231f',ma:'#dca55e',fr:'#ee3b5b',ar:'#5b4bb0',mg:'#ffad1f',mr:'#f4cf1b',ch:'#f7f0cf',na:'#ff8c1a',pi:'#ffdb3d',me:'#2f9e5b',li:'#d9e84a',lu:'#ec9433',mj:'#b9692c',nu:'#9a6a42',mm:'#c98f4e',cx:'#4b2215',cf:'#6b3b22',cn:'#a9592b',va:'#7a5230',sa:'#b9c2cc',xa:'#cfc8d8',ag:'#a9ddf2',mp:'#fff3d6',fb:'#e0366f',lc:'#f7e2ae',zn:'#f58a2a',ps:'#a9c15b',pz:'#7f9a3f',gc:'#e6b877',rl:'#c9dc3a',lp:'#dfeaf8',ll:'#eaf2fb',ba:'#f1e4d0',bv:'#ead9b8',ev:'#f3e3bf',pv:'#d9cf9a',lq:'#f7f3e6',yn:'#fff',yv:'#f3f0e2',ri:'#fff7ea',qs:'#fffaf0',er:'#d5e2ee',ga:'#d9962e',mz:'#fbf6e3',go:'#c69353',cl:'#8a5230',dz:'#ffb469',mo:'#4a2350',pl:'#ffe79a',pe:'#e9eab0',md:'#ff9b2f',mt:'#cfe8a0',ab:'#3c9a4c',hl:'#e0a24f',cm:'#f08a3c',zp:'#f39a2c',cc:'#fbfaf3',ma2:'#c79a67',am:'#d9b083',ap:'#ead2ae',av:'#b57c47',mn:'#d9a560',ex:'#4b2717',cd:'#7a4a2f',bz:'#f2cd86',lm:'#c6de52',nm:'#8d5a36'};
+const GL={'LITE ICE CREAM':'helado ligero','FROZEN YOGURT':'yogur helado','SORBET':'sorbete','ICE CREAM':'helado cremoso'},KN={p:'Proteicos',y:'Con yogur',s:'Sorbetes',c:'Cremosos',q:'Queso crema y mascarpone'},$=s=>document.querySelector(s),nf=(x,d=0)=>x.toFixed(d).replace('.',',');
+// ---------- dibujo ----------
+let uid=0,sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,E=(x,y,a,b,f,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`,P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`,G=(x,y,s,r,h)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${h}</g>`;
+const L=(d,c,w,e='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+function scoop(x,y,r,id){const {b,d}=X[id],n='s'+uid++;sd=id.length*991+Math.round(x*7+y);
+let p=`M${-r} 0A${r} ${r} 0 0 1 ${r} 0`,w=[.3,.38,.28,.36,.32,.42],tot=w.reduce((a,c)=>a+c),u=r*1.1;p+=`Q${r*1.16} ${r*.12} ${u} ${r*.24}`;
+for(const q of w){const s=q/tot*2*r*1.1,h=r*(.16+rnd()*.14);p+=`q${-s*.12} ${h} ${-s/2} ${h}q${-s*.4} 0 ${-s/2} ${-h}`}p+=`Q${-r*1.16} ${r*.12} ${-r} 0Z`;
+let t='';for(let i=0;i<13;i++){const a=rnd()*6.28,k=Math.sqrt(rnd())*r*.86,tx=Math.cos(a)*k,ty=Math.sin(a)*k*.8-r*.32,l=r*(.1+rnd()*.17);t+=L(`M${tx} ${ty}q${l*.5} ${-l*.45} ${l} ${l*.1}`,i%3?d:'#fff',r*.035,`opacity="${i%3?.38:.4}"`)}
+const sp={galletas:['#33231f',15],cheesecake:['#c81f46',10],mani:['#4b2215',11],arandano:['#3f2a80',13],pina:['#2f9e5b',11],manjar:['#6d421f',11],mango:['#c65f06',7],vainilla:['#7a5230',14],capuchino:['#7a4a28',10],tiramisu:['#6b3b22',12],pistacho:['#6d8a30',12],frambuesa:['#a01648',9],'pie-limon':['#d39a4e',9],zanahoria:['#8d5524',10],maracuya:['#c98608',6]}[id];
+if(sp)for(let i=0;i<sp[1];i++){const a=rnd()*6.28,k=Math.sqrt(rnd())*r*.85,q=r*(id=='vainilla'||id=='capuchino'?.016:.035+rnd()*.04);t+=G(Math.cos(a)*k,Math.sin(a)*k*.85-r*.28,1,rnd()*180,`<rect x="${-q}" y="${-q}" width="${q*2.3}" height="${q*1.7}" rx="${q*.5}" fill="${sp[0]}"/>`)}
+return `<g transform="translate(${x} ${y})"><clipPath id="${n}"><path d="${p}"/></clipPath>${P(p,b)}<g clip-path="url(#${n})">${P(`M${r*.35} ${-r*1.05}A${r*1.25} ${r*1.25} 0 0 1 ${-r*.55} ${r*.5}L${r*1.4} ${r*.7}L${r*1.4} ${-r}Z`,d,'opacity=".42"')}<rect x="${-r*1.2}" y="${r*.13}" width="${r*2.4}" height="${r*.1}" fill="${d}" opacity=".35"/>${t}</g>${L(`M${-r*.74} ${-r*.32}A${r*.82} ${r*.82} 0 0 1 ${-r*.2} ${-r*.78}`,'#fff',r*.09,'opacity=".75"')}</g>`}
+const leaf=P('M0 0C-20 -16 -20 -44 0 -62C20 -44 20 -16 0 0','#35a866')+P('M0 0C20 -16 20 -44 0 -62Z','#23834c')+L('M0 -4V-52M0 -18l-9 -9M0 -18l9 -9M0 -34l-8 -8M0 -34l8 -8','#c9f0d2',1.6),
+cookie=C(0,0,34,'#33231f')+C(-3,-3,30,'#4a332c')+L('M-14 -14l28 0M-18 0l30 0M-14 14l26 0','#33231f',4,'stroke-dasharray="1 8"')+C(-3,-3,24,'none','stroke="#33231f" stroke-width="2.5"'),
+cookieS=`<rect x="-34" y="-15" width="68" height="11" rx="5" fill="#4a332c"/><rect x="-30" y="-5" width="60" height="9" rx="4" fill="#fff8ee"/><rect x="-34" y="3" width="68" height="11" rx="5" fill="#33231f"/>`,
+straw=P('M0 40C-28 24 -36 -4 -26 -18C-16 -28 16 -28 26 -18C36 -4 28 24 0 40','#ee2f52')+P('M0 40C28 24 36 -4 26 -18C20 -24 10 -26 6 -25C22 -4 16 22 0 40','#bf1539')+[[-14,-6],[0,-8],[14,-6],[-8,8],[8,8],[0,22]].map(([a,b])=>E(a,b,1.8,3,'#ffd97a')).join('')+P('M0 -20C-10 -34 -24 -30 -28 -20C-18 -24 -12 -16 -8 -12L0 -20L8 -12C12 -16 18 -24 28 -20C24 -30 10 -34 0 -20','#35a866'),
+blue=C(0,0,19,'#4a3a9e')+P('M7 -17.600A19 19 0 0 1 -9 16.700C8 14 16 -2 7 -17.600','#33267a')+P('M-3 -11l2 5l5 -1l-3 4l3 4l-5 0l-2 5l-3 -5l-5 1l3 -5l-3 -4l5 0Z','#241a5c')+E(-10,-7,3,5,'#9d90e6','transform="rotate(35 -10 -7)"'),
+bean=E(0,0,13,19,'#5b3018')+P('M4 -18A13 19 0 0 1 4 18C12 6 10 -6 4 -18','#3c1c0c')+L('M-2 -15C6 -5 -7 5 2 15','#2a1207',2.6),
+nutp=P('M-30 0C-32 -18 -10 -20 0 -10C10 -20 32 -18 30 0C32 18 10 20 0 10C-10 20 -32 18 -30 0','#e2b26b')+P('M-30 0C-26 12 -10 10 0 4C10 12 26 10 30 0C32 18 10 20 0 10C-10 20 -32 18 -30 0','#b98238')+L('M-20 -8v6M-12 -10v7M12 -10v7M21 -8v6','#a06c28',2),
+shard=P('M-26 14L-16 -22L22 -14L28 10Z','#5a2a18')+P('M-26 14L28 10L27 18L-24 22Z','#351509')+L('M-12 -16L18 -10','#a86a4c',3),
+mangoC=[[-20,4],[6,-6],[24,10]].map(([a,b])=>P(`M${a} ${b-20}l17 7l-17 8l-17 -8Z`,'#ffd65a')+P(`M${a-17} ${b-12}l17 8v18l-17 -8Z`,'#ffae1c')+P(`M${a+17} ${b-13}l-17 8v18l17 -8Z`,'#e8820c')).join(''),
+mara=C(0,0,34,'#6b2354')+C(0,0,28,'#fff1d6')+C(0,0,23,'#f6b81a')+[[0,0],[-11,-7],[9,-10],[12,5],[-3,12],[-14,7],[2,-15]].map(([a,b])=>E(a,b,3.2,4.6,'#2c1518',`transform="rotate(${a*9} ${a} ${b})"`)).join(''),
+orange=C(0,0,38,'#ff8c1a')+C(0,0,33,'#fff1d9')+[...Array(8)].map((_,i)=>`<path transform="rotate(${i*45})" d="M-3 -7L-10 -27Q0 -33 10 -27L3 -7Q0 -4 -3 -7" fill="#ffa53a"/>`).join(''),
+lemon=C(0,0,30,'#f3d51b')+C(0,0,26,'#fffbe0')+[...Array(8)].map((_,i)=>`<path transform="rotate(${i*45})" d="M-2.500 -6L-8 -21Q0 -26 8 -21L2.500 -6Q0 -3 -2.500 -6" fill="#f8e552"/>`).join(''),
+chir=P('M0 -44C30 -44 44 -20 38 8C32 34 14 46 0 46C-14 46 -32 34 -38 8C-44 -20 -30 -44 0 -44','#5fa04e')+P('M0 -37C24 -37 36 -17 31 7C26 29 12 39 0 39C-12 39 -26 29 -31 7C-36 -17 -24 -37 0 -37','#fffdf0')+L('M0 -26V26','#e6dfb4',5)+[[-15,-12,30],[15,-12,-30],[-17,8,10],[17,8,-10],[-9,24,-15],[9,24,15]].map(([a,b,q])=>E(a,b,4,8,'#2b1a16',`transform="rotate(${q} ${a} ${b})"`)).join(''),
+pine=P('M0 -44L40 28Q0 48 -40 28Z','#ffd52e')+P('M0 -44L40 28Q22 38 6 39Z','#f0b310')+P('M-40 28Q0 48 40 28L42 38Q0 60 -42 38Z','#a8742a')+L('M-10 -4L-2 10M8 -14L12 2M-20 16L-12 26M8 14L16 26','#c98d09',2.6),
+lucu=P('M0 -46C22 -46 40 -26 40 0C40 26 22 42 0 42C-22 42 -40 26 -40 0C-40 -26 -22 -46 0 -46','#6f9440')+C(0,-1,33,'#f3a23f')+P('M12 -31A33 33 0 0 1 2 32C26 14 24 -14 12 -31','#d97f1e')+E(0,2,12,17,'#4b2215')+E(-4,-4,3,6,'#a86a4c'),
+waln=P('M-28 4C-34 -14 -16 -30 0 -22C16 -30 34 -14 28 4C30 20 12 30 0 22C-12 30 -30 20 -28 4','#c89358')+P('M0 -22C16 -30 34 -14 28 4C30 20 12 30 0 22Z','#9d6a35')+L('M0 -20V20M-8 -14C-20 -12 -10 -2 -20 2M-8 14C-18 14 -10 6 -14 4M9 -14C20 -12 10 -2 20 2M9 14C18 14 10 6 15 4','#6d421f',3),
+van=[0,72,144,216,288].map(a=>`<g transform="rotate(${a})">${P('M0 0C-15 -12 -12 -36 0 -42C12 -36 15 -12 0 0','#fffaf0','stroke="#e8c877" stroke-width="1.500"')}</g>`).join('')+C(0,0,8,'#f5b81f'),
+pod=L('M-46 10C-20 -6 14 -8 48 -30','#4a2a17',7)+L('M-42 7C-18 -8 14 -11 44 -29','#8c5a35',1.8),stick=G(0,0,1,0,`<rect x="-9" y="-50" width="18" height="100" rx="8" fill="#a9592b"/><rect x="2" y="-50" width="7" height="100" rx="3.500" fill="#7a3a17"/>`+L('M-3 -42V42','#d58a55',2)),
+bis=`<g><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e2ab62"/><path d="M22 -30h0a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8h-44Z" fill="#c4873c"/>${[-14,0,14].map(a=>[-14,0,14].map(b=>C(a,b,2.3,'#8a5520')).join('')).join('')}</g>`,
+drip=c=>P('M-62 -26C-50 -66 50 -66 62 -26C66 -4 50 0 48 -14C46 -28 34 -24 34 -8C34 14 16 14 16 -6C16 -20 4 -18 3 -6C2 6 -14 6 -15 -8C-16 -22 -28 -20 -30 -2C-32 18 -48 14 -48 -8C-49 -20 -64 -8 -62 -26',c)+L('M-44 -36C-32 -50 -14 -54 0 -54','#fff',5,'opacity=".5"');
+const finger=`<rect x="-14" y="-52" width="28" height="104" rx="14" fill="#edbd7c"/><path d="M4 -51A14 14 0 0 1 14 -38V38A14 14 0 0 1 4 51Z" fill="#c98d48"/>`+[[-6,-34],[2,-18],[-5,0],[4,14],[-4,30]].map(([a,b])=>C(a,b,2.6,'#fff6e4')).join(''),
+rasp=P('M0 36C-22 30 -34 4 -26 -12C-18 -26 18 -26 26 -12C34 4 22 30 0 36','#b81f55')+[[-16,-10],[0,-13],[16,-10],[-21,3],[-7,1],[8,1],[21,3],[-14,14],[1,14],[15,14],[-7,25],[8,25]].map(([a,b])=>C(a,b,8.6,'#e23d74')+C(a-2.5,b-2.5,2.4,'#ff9dbd')).join(''),
+pist=P('M-26 6C-26 -18 -6 -28 22 -18C30 10 6 26 -26 6','#e9d3a4')+P('M-26 6C-10 -10 6 -18 22 -18C30 10 6 26 -26 6','#cbab70')+P('M-20 4C-8 -10 6 -15 19 -15C20 2 0 14 -20 4','#8fb03e')+L('M-12 2C-2 -6 6 -9 13 -10','#c9de86',3),
+carr=[-26,0,26].map(a=>`<g transform="translate(0 -30) rotate(${a})">${P('M0 0C-9 -12 -8 -28 0 -36C8 -28 9 -12 0 0','#35a866')}</g>`).join('')+P('M-17 -26Q0 -38 17 -26C16 4 8 34 0 48C-8 34 -16 4 -17 -26','#ff8a24')+P('M6 -32Q13 -31 17 -26C16 4 8 34 0 48C8 20 10 -8 6 -32','#d9660d')+L('M-14 -12h11M-3 4h10M-9 20h8','#c95a08',2.6);
+const T={tiramisu:[[finger,256,72,1,24,1],[finger,284,86,.95,38,1],[bean,180,74,1,-28],[bean,212,68,1,28]],pistacho:[[pist,176,78,1.1,-16],[pist,226,76,1,22],[pist,202,52,1,-4]],frambuesa:[[rasp,170,78,.85,-14],[rasp,214,68,1,10],[leaf,236,102,.95,38,1]],'pie-limon':[[bis,268,86,.95,20,1],[lemon,188,66,1.35,-10]],zanahoria:[[carr,184,74,.85,-14],[waln,238,82,.85,22]],maracuya:[[leaf,228,98,1.05,40,1],[mara,194,64,1.15,-8]],vainilla:[[pod,282,92,1.1,-20,1],[van,205,78,1.05,10]],chocolate:[[shard,150,84,1.2,-24],[shard,222,72,1.35,18],[leaf,190,82,.8,-10]],galletas:[[cookie,252,80,1.05,12,1],[cookieS,148,92,1,-28]],cheesecake:[[bis,262,86,.95,24,1],[straw,186,64,1.1,-8]],mani:[[drip('#5a2a18'),200,118,1.12,0],[nutp,172,70,1,-22],[nutp,232,74,.9,28]],capuchino:[[stick,268,68,1.05,34,1],[bean,176,74,1,-30],[bean,208,62,1,24],[bean,232,86,.9,70]],mango:[[mara,266,86,1.1,0,1],[mangoC,182,74,1.1,-6]],arandano:[[lemon,262,82,1.25,10,1],[blue,164,82,1.1,0],[blue,204,74,1.2,30],[blue,184,48,1,-20]],chirimoya:[[orange,272,86,1.15,14,1],[chir,176,66,1,-16]],pina:[[pine,254,66,1.15,18,1],[leaf,172,88,1,-34],[leaf,192,86,1.1,8]],lucuma:[[lucu,262,82,1.1,10,1],[leaf,186,100,.95,-22],[leaf,204,98,.95,20]],manjar:[[drip('#a4561d'),200,118,1.12,0],[waln,184,66,1.05,-12],[waln,240,84,.8,26]]};
+function vessel(k){const cx=200;
+if(k=='p')return E(cx,402,96,9,'#3b1220','opacity=".18"')+P('M72 236H328C326 330 280 392 236 392H164C120 392 74 330 72 236','#fff')+P('M328 236C326 330 280 392 236 392H214C268 372 292 310 294 236Z','#e6d3da')+P('M76 270C80 290 86 306 93 320H307C314 306 320 290 324 270Z','#c8154a')+P('M294 270C290 290 286 306 280 320H307C314 306 320 290 324 270Z','#940c34')+[0,1,2,3,4,5,6].map(i=>C(112+i*29.3,295,8,'#ffd84d')).join('')+`<rect x="66" y="228" width="268" height="15" rx="7.500" fill="#fff"/><rect x="230" y="228" width="104" height="15" rx="7.500" fill="#e6d3da"/><rect x="160" y="388" width="80" height="12" rx="5" fill="#e6d3da"/>`;
+if(k=='y')return E(cx,404,84,8,'#3b1220','opacity=".18"')+P('M84 236H316L282 402H118Z','#fffaf0')+[0,1,2,3].map(i=>P(`M${112+i*52} 236h27l${-9+(-i+1.5)*-4} 166h-20Z`,'#ff9fb6')).join('')+P('M316 236L282 402H236L262 236Z','#3b1220','opacity=".13"')+`<rect x="76" y="228" width="248" height="16" rx="8" fill="#c8154a"/>`;
+const g='g'+uid++;return `<linearGradient id="${g}"><stop stop-color="#fff" stop-opacity=".78"/><stop offset=".5" stop-color="#e9f7ff" stop-opacity=".42"/><stop offset="1" stop-color="#bfdcf0" stop-opacity=".75"/></linearGradient>`+E(cx,403,78,8,'#3b1220','opacity=".18"')+P('M70 236H330C322 312 268 340 212 344V378C240 382 262 390 264 400H136C138 390 160 382 188 378V344C132 340 78 312 70 236',`url(#${g})`,'stroke="#fff" stroke-width="3"')+L('M92 254C100 292 124 312 150 322','#fff',7,'opacity=".9"')+L('M194 350V374','#fff',4)}
+function art(r){const id=r.id,t=T[id],d=a=>a.map(q=>G(q[1],q[2],q[3],q[4],q[0])).join(''),v=vessel(r.k=='p'?'p':r.k=='y'?'y':'c');
+const s=scoop(132,214,66,id)+scoop(268,214,66,id)+d(t.filter(q=>q[5]))+scoop(200,158,72,id);
+return `<svg class="art" viewBox="40 0 320 412" role="img" aria-label="Ilustración de helado de ${r.n.toLowerCase()}">${s}${d(t.filter(q=>!q[5]))}${v}</svg>`}
+// ---------- portada ----------
+{const G2=[['p','#ffd35c'],['y','#d6c2ff'],['s','#8fdcc8'],['c','#ffc08a'],['q','#a9d8ff']];
+$('#vit').innerHTML=G2.map(([k,bg])=>{const q=R.filter(r=>r.k==k);return `<section class="${q.length>3?'w':''}" style="background:${bg}"><h2>${KN[k]}</h2><div>${q.map(r=>`<a href="#${r.id}"><svg viewBox="0 -22 200 196" aria-hidden="true">${scoop(100,130,80,r.id)}${T[r.id].filter(a=>!a[5]).map(a=>G(100+(a[1]-200)*1.08,130+(a[2]-158)*1.08,a[3]*1.02,a[4],a[0])).join('')}</svg><span>${r.n}</span></a>`).join('')}</div></section>`}).join('')}
+// ---------- pasos ----------
+{const tub=(f,o='')=>P('M40 34H130L120 146H50Z','#fff','opacity=".35"')+P(f,'#ffc2d0')+o+L('M40 34H130L120 146H50Z','#fff',4),sn=(x,y)=>G(x,y,1,0,L('M0 -13V13M-11 -6.500L11 6.500M-11 6.500L11 -6.500','#fff',3.500));
+const S=[['Mezcla','Pesa todo en una pesa de cocina y licúa. Para los sorbetes, tritura bien la fruta.',tub('M43 66H127L120 146H50Z',L('M85 4V104','#ffd84d',7)+P('M66 104C66 88 104 88 104 104L98 120H72Z','#ffd84d')+L('M44 56H60','#ffd84d',4))],
+['Congela 24 horas','En posición recta y bien nivelado, con el congelador entre −13 y −22 °C.',tub('M42 56H128L120 146H50Z',sn(66,90)+sn(102,82)+sn(86,120)+`<rect x="34" y="22" width="102" height="13" rx="6" fill="#ffd84d"/>`)],
+['Procesa','Elige el programa de la receta y el modo FULL (vaso completo). TOP procesa solo la mitad de arriba.',tub('M42 56H128L120 146H50Z',L('M85 0V72','#ffd84d',8)+P('M85 72C70 60 54 66 54 76C66 72 74 80 85 78C96 80 104 72 116 76C116 66 100 60 85 72','#ffd84d')+L('M60 104C74 114 98 114 110 102M104 98l7 3l-3 8','#c8154a',4))],
+['Repasa y agrega','RE-SPIN (volver a girar) si está arenoso. Después el hoyo al centro, los trozos y MIX-IN (mezclar trozos).',tub('M42 56H72V120H98V56H128L120 146H50Z',[[80,112,0],[90,102,40],[80,92,70],[89,78,15],[81,64,50],[90,40,20],[78,18,60]].map(([a,b,q])=>G(a,b,1,q,'<rect x="-6" y="-5" width="12" height="10" rx="2.500" fill="#3b1220"/>')).join(''))]];
+$('#steps').innerHTML=S.map(s=>`<div><svg viewBox="20 -4 130 156" aria-hidden="true">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}
+// ---------- comparación ----------
+const N=Object.fromEntries(R.map(r=>[r.id,nut(r,1)])),M={k:['Calorías','kcal',0],p:['Proteína','g',1],a:['Azúcares','g',1]};let met='p',por=4;
+function bars(){const mx=Math.max(...R.map(r=>N[r.id][met])),q=[...R].sort((a,b)=>met=='p'?N[b.id].p-N[a.id].p:N[a.id][met]-N[b.id][met]);
+$('#met').innerHTML=Object.keys(M).map(k=>`<button data-k="${k}" aria-pressed="${k==met}">${M[k][0]}</button>`).join('');
+$('#bars').innerHTML=q.map(r=>`<a href="#${r.id}"><b>${r.n}</b><span><i style="width:calc((100% - 86px)*${N[r.id][met]/mx});background:${X[r.id].b};box-shadow:inset 0 -6px 0 ${X[r.id].d},inset 0 0 0 1px ${X[r.id].d}"></i>${nf(N[r.id][met]/4,M[met][2])} ${M[met][1]}</span></a>`).join('')}
+// ---------- recetas ----------
+function tubo(r){const o=rows(r).filter(w=>!w.mx).flatMap(w=>w.z),tot=o.reduce((a,b)=>a+b[1],0);let y=196,h='',id='t'+uid++;for(const [k,g] of o.sort((a,b)=>b[1]-a[1])){const z=Math.max(2.5,g/tot*168);y-=z;h+=`<rect x="0" y="${y}" width="78" height="${z+.6}" fill="${IC[k]}"/>`+(z>5?`<rect x="0" y="${y}" width="78" height="1.600" fill="#fff" opacity=".55"/>`:'')}
+return `<svg viewBox="0 0 78 206" role="img" aria-label="Capas del vaso según el peso de cada ingrediente"><clipPath id="${id}"><path d="M5 12H73L66 192Q65 198 59 198H19Q13 198 12 192Z"/></clipPath><g clip-path="url(#${id})">${h}<rect x="54" width="24" height="206" fill="#3b1220" opacity=".1"/></g>${L('M5 12L12 192Q13 198 19 198H59Q65 198 66 192L73 12','var(--ink)',2.500)}<rect x="1" y="4" width="76" height="11" rx="5" fill="var(--ink)"/></svg>`}
+function mac(r){const t=nut(r),e=[[4*t.p,'--p'],[4*t.c,'--c'],[9*t.g,'--g']],s=e.reduce((a,b)=>a+b[0],0),K=2*Math.PI*70;let o=0;
+const ring=e.map(([v,c])=>{const l=v/s*K,h=`<circle cx="95" cy="95" r="70" fill="none" stroke="var(${c})" stroke-width="24" stroke-dasharray="${Math.max(0,l-3)} ${K}" stroke-dashoffset="${-o}" transform="rotate(-90 95 95)"/>`;o+=l;return h}).join('');
+const row=(n,v,c,x)=>`<div><span>${n}, ${nf(x/s*100)} % de la energía</span><b>${nf(v/por,1)} g</b><i><u style="width:${x/s*100}%;background:var(${c})"></u></i></div>`;
+return `<svg class="don" viewBox="0 0 190 190" role="img" aria-label="${nf(t.k/por)} kilocalorías">${ring}<text x="95" y="102" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="38">${nf(t.k/por)}</text><text x="95" y="122" text-anchor="middle" font-size="15" font-weight="600">kcal</text></svg><div class="mac">${row('Proteína',t.p,'--p',4*t.p)}${row('Carbohidratos',t.c,'--c',4*t.c)}${row('Grasas',t.g,'--g',9*t.g)}</div><p class="sub">Azúcares ${nf(t.a/por,1)} g. Fibra ${nf(t.f/por,1)} g. Peso ${nf(t.w/por)} g.</p><p class="sub">Alérgenos: ${aler(r)}. Revisa siempre las etiquetas.</p>`}
+function aler(r){const u=new Set(rows(r).flatMap(w=>w.z.map(z=>z[0]))),l=Object.keys(AL).filter(a=>AL[a].some(k=>u.has(k)));return l.length?l.length>1?l.slice(0,-1).join(', ')+' y '+l.at(-1):l[0]:'ninguno de los habituales'}
+const ICO='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h13l-4-4M17 13H4l4 4" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const tx=z=>z.length?z.map(([k,g])=>`${F[k][0]}, ${g} g`).join(' + '):'No usarlo';
+function fila(r,w){const id=r.id+'-'+w.k,al=SW[w.k],n=+sw[id]||0,z=w.z.length?w.z:[[w.k,0]];
+return `<div class="fi${w.o?' ch':''}"><div class="fl"><div>${z.map(([k,g])=>{const c=id+'_'+k;return `<label><input type="checkbox" id="${c}" ${ck[c]?'checked':''} style="--k:${IC[k]}"><span>${g?F[k][0]:'Sin '+F[k][0].toLowerCase()}</span><b>${g?g+' g':''}</b></label>`}).join('')}</div>${al?`<button class="sw" id="b-${id}" data-o="${id}" aria-expanded="${op==id}" aria-label="Cambiar ${F[w.k][0].toLowerCase()}">${ICO}</button>`:'<i class="sw"></i>'}</div>${w.o&&op!=id?`<p class="nt">${w.z.length?`En vez de ${F[w.k][0].toLowerCase()}. `:''}${w.o[1]}</p>`:''}${op==id?`<div class="op">${[[[[w.k,1]],'Receta original'],...al].map((o,i)=>`<button data-s="${id}" data-i="${i}" aria-pressed="${i==n}"><b>${tx(o[0].map(([k,f])=>[k,gr(w.g,f)]))}</b><span>${o[1]}</span></button>`).join('')}</div>`:''}</div>`}
+function ings(r){const q=rows(r),f=m=>q.filter(w=>w.mx==m).map(w=>fila(r,w)).join('');return `<p class="sub">Si te falta algo, toca las flechas para ver con qué cambiarlo.</p><div class="ing">${tubo(r)}<div>${f(0)}${r.m?`<p class="mx">Para agregar al final (MIX-IN)</p>${f(1)}`:''}${q.some(w=>w.o)?`<p class="sub">En la preparación, donde diga el ingrediente original, usa su reemplazo.</p><button class="rs" data-r="${r.id}">Volver a la receta original</button>`:''}</div></div>`}
+const cab=r=>{const t=nut(r);return `<div><strong>${nf(t.k/4)}</strong>kcal por porción</div><div><strong>${nf(t.p/4)} g</strong>de proteína</div>`};
+$('#recs').innerHTML=R.map(r=>{const x=X[r.id];return `<article class="rec" id="${r.id}"><div class="band top${x.dk?' dk':''}" style="background:${x.bg}"><div class="in"><div class="txt"><h2>${r.n}</h2><p>${x.t}</p><div class="big" data-h="${r.id}">${cab(r)}</div><p>Programa: <b>${x.pr}</b> (${GL[x.pr.split(" + ")[0]]}${r.m?", y luego mezclar trozos":""})</p></div>${art(r)}</div></div>
+<div class="band body"><div class="in"><section><h3>Ingredientes</h3><div data-g="${r.id}">${ings(r)}</div></section>
+<section><h3>Preparación</h3><ol>${x.s.map(s=>Array.isArray(s)?`<li class="al">${s[0]}</li>`:`<li>${s}</li>`).join('')}</ol><p class="tip">${x.tip}</p></section>
+<section><h3>Nutrición</h3><div data-n="${r.id}"></div></section></div></div></article>`}).join('');
+function porc(){$('#por').innerHTML=[[4,'¼ vaso'],[2,'½ vaso'],[1,'Entero']].map(([v,n])=>`<button data-v="${v}" aria-pressed="${v==por}">${n}</button>`).join('');document.querySelectorAll('[data-n]').forEach(e=>e.innerHTML=mac(R.find(r=>r.id==e.dataset.n)))}
+$('#met').onclick=e=>{const k=e.target.dataset.k;if(k){met=k;bars();$(`#met [data-k=${k}]`).focus()}};
+$('#por').onclick=e=>{const v=+e.target.dataset.v;if(v){por=v;porc();$(`#por [data-v="${v}"]`).focus()}};
+function pinta(id){const r=R.find(r=>r.id==id);$(`[data-g="${id}"]`).innerHTML=ings(r);$(`[data-n="${id}"]`).innerHTML=mac(r);$(`[data-h="${id}"]`).innerHTML=cab(r);try{localStorage.setItem('creami-cambios',JSON.stringify(sw))}catch{}}
+$('#recs').addEventListener('change',e=>{if(e.target.type=='checkbox')ck[e.target.id]=e.target.checked});
+$('#recs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=b.closest('.rec').id,prev=op;let f='';
+if(d.o){op=op==d.o?'':d.o;f='b-'+d.o;const a=prev&&R.find(r=>prev.startsWith(r.id+'-')&&r.id!=id);if(a)pinta(a.id)}
+else if(d.s){if(+d.i)sw[d.s]=+d.i;else delete sw[d.s];op='';f='b-'+d.s}
+else if(d.r){for(const k in sw)if(k.startsWith(d.r+'-'))delete sw[k];op=''}else return;
+pinta(id);if(f)document.getElementById(f)?.focus({preventScroll:true})});
+bars();porc();if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}</script></body></html>
